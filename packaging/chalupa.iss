@@ -14,8 +14,6 @@ Compression=lzma2
 SolidCompression=yes
 ArchitecturesInstallIn64BitMode=x64
 UninstallDisplayIcon={app}\chalupa.exe
-[Languages]
-Name: "czech"; MessagesFile: "compiler:Languages\Czech.isl"
 [Files]
 Source: "..\build\chalupa.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion

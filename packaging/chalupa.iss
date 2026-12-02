@@ -1,4 +1,4 @@
-; Instalátor pro Windows (Inno Setup).  iscc /DAppVersion=1.0.0 packaging\chalupa.iss  -> build\chalupa_setup.exe
+﻿; Instalátor pro Windows (Inno Setup).  iscc /DAppVersion=1.0.0 packaging\chalupa.iss  -> build\chalupa_setup.exe
 #ifndef AppVersion
 #define AppVersion "1.0.0"
 #endif
@@ -12,7 +12,7 @@ OutputDir=..\build
 OutputBaseFilename=chalupa_{#AppVersion}_setup
 Compression=lzma2
 SolidCompression=yes
-ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesInstallIn64BitMode=x64
 UninstallDisplayIcon={app}\chalupa.exe
 [Languages]
 Name: "czech"; MessagesFile: "compiler:Languages\Czech.isl"

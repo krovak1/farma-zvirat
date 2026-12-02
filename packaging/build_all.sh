@@ -7,4 +7,5 @@ export VERSION="${VERSION:-1.0.0}"
 ./packaging/build_deb.sh
 ./packaging/build_rpm.sh
 (cd build && zip -q "chalupa_${VERSION}_windows_x64.zip" chalupa.exe)
-echo; ls -la build/*.deb build/*.rpm build/*.zip build/chalupa.exe
+makensis -V1 -DVERSION="$VERSION" packaging/chalupa.nsi
+echo; ls -la build/*.deb build/*.rpm build/*.zip build/*_setup.exe build/chalupa.exe

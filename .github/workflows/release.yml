@@ -21,7 +21,7 @@ jobs:
           if [ "${GITHUB_REF_TYPE}" = tag ]; then V="${GITHUB_REF_NAME#v}"; else V="${{ inputs.version }}"; fi
           echo "VERSION=$V" >> "$GITHUB_ENV"
       - name: Nástroje (rpm, dpkg, zip)
-        run: sudo apt-get update && sudo apt-get install -y rpm zip unzip
+        run: sudo apt-get update && sudo apt-get install -y rpm zip unzip nsis
       - name: Godot + export šablony
         run: |
           B=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
@@ -39,32 +39,10 @@ jobs:
             build/*.deb
             build/*.rpm
             build/*.zip
+            build/*_setup.exe
             build/chalupa.exe
-  windows-installer:
-    needs: build
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v4
-        with: { name: balicky, path: dl }
-      - name: Instalátor (Inno Setup)
-        shell: bash
-        env:
-          MSYS2_ARG_CONV_EXCL: "*"
-        run: |
-          if [ "${GITHUB_REF_TYPE}" = tag ]; then V="${GITHUB_REF_NAME#v}"; else V="${{ inputs.version }}"; fi
-          mkdir -p build && cp dl/chalupa.exe build/chalupa.exe
-          choco install innosetup -y --no-progress
-          ISCC="$(ls "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/c/Program Files/Inno Setup 6/ISCC.exe" 2>/dev/null | head -1)"
-          "$ISCC" "/DAppVersion=$V" packaging/chalupa.iss
-          ls -la build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: instalator
-          path: build/*_setup.exe
   release:
-    needs: [build, windows-installer]
-    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

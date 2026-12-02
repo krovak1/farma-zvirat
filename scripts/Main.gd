@@ -1,0 +1,769 @@
+extends Control
+## Jednoduchý point-and-click engine řízený daty (data/*.json).
+## Levé tlačítko = použít / jít, pravé = prohlédnout. Klik na předmět v inventáři ho vybere.
+
+const W := 960
+const H := 600
+const STAGE_H := 470
+const WALK_SPEED := 200.0
+const STRIDE := 11.5  # vzdálenost na jeden snímek chůze
+
+class Stage extends Control:
+	var main
+	func _draw() -> void:
+		if main:
+			main.draw_stage(self)
+
+signal advance
+signal arrived
+signal dialog_choice(idx: int)
+
+var rooms: Dictionary = {}
+var items: Dictionary = {}
+var dialogs: Dictionary = {}
+
+var room_id := ""
+var room: Dictionary = {}
+var player_pos := Vector2(100, 400)
+var player_target := Vector2(100, 400)
+var walking := false
+var facing := 1
+var walk_t := 0.0
+var walk_dist := 0.0
+var anim_t := 0.0
+var cloud_x := 0.0
+var _tex_cache: Dictionary = {}
+var busy := false
+var click_token := 0
+var selected_item := ""
+var hover_text := ""
+var debug := false
+var waiting_text := false
+var game_over := false
+var _room_switched := false
+
+var stage: Stage
+var speech_panel: PanelContainer
+var speech_label: RichTextLabel
+var hover_label: Label
+var inv_box: HBoxContainer
+var choice_box: VBoxContainer
+var choice_panel: PanelContainer
+var bottom: Panel
+var voice_on := true
+var voice_player: AudioStreamPlayer
+var voice_btn: Button
+var tts_voices: PackedStringArray = PackedStringArray()
+var voices_cfg: Dictionary = {}
+var _voice_warned := false
+
+
+func _ready() -> void:
+	rooms = GameState.load_json("res://data/rooms.json")
+	items = GameState.load_json("res://data/items.json")
+	dialogs = GameState.load_json("res://data/dialogs.json")
+	voices_cfg = GameState.load_json("res://data/voices.json")
+	_build_ui()
+	voice_player = AudioStreamPlayer.new()
+	add_child(voice_player)
+	if DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		tts_voices = DisplayServer.tts_get_voices_for_language("cs")
+	await enter_room(GameState.room)
+
+
+# ---------------------------------------------------------------- UI
+
+func _build_ui() -> void:
+	stage = Stage.new()
+	stage.main = self
+	stage.position = Vector2.ZERO
+	stage.size = Vector2(W, STAGE_H)
+	stage.clip_contents = true
+	stage.mouse_filter = Control.MOUSE_FILTER_STOP
+	stage.gui_input.connect(_on_stage_input)
+	add_child(stage)
+
+	bottom = Panel.new()
+	bottom.position = Vector2(0, STAGE_H)
+	bottom.size = Vector2(W, H - STAGE_H)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("#2b2019")
+	sb.border_color = Color("#d9a441")
+	sb.border_width_top = 3
+	sb.shadow_color = Color(0, 0, 0, 0.5)
+	sb.shadow_size = 8
+	bottom.add_theme_stylebox_override("panel", sb)
+	add_child(bottom)
+
+	hover_label = Label.new()
+	hover_label.position = Vector2(12, 6)
+	hover_label.size = Vector2(700, 26)
+	hover_label.add_theme_color_override("font_color", Color("#f5e6c4"))
+	hover_label.add_theme_font_size_override("font_size", 16)
+	bottom.add_child(hover_label)
+
+	var inv_scroll := ScrollContainer.new()
+	inv_scroll.position = Vector2(10, 34)
+	inv_scroll.size = Vector2(W - 20, H - STAGE_H - 38)
+	inv_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	bottom.add_child(inv_scroll)
+	inv_box = HBoxContainer.new()
+	inv_box.add_theme_constant_override("separation", 6)
+	inv_scroll.add_child(inv_box)
+
+
+	voice_btn = Button.new()
+	voice_btn.text = "Hlas: ano"
+	voice_btn.position = Vector2(W - 270, 4)
+	voice_btn.pressed.connect(_on_voice_toggle)
+	_style_button(voice_btn)
+	bottom.add_child(voice_btn)
+	var save_b := Button.new()
+	save_b.text = "Uložit"
+	save_b.position = Vector2(W - 170, 4)
+	save_b.pressed.connect(_on_save)
+	_style_button(save_b)
+	bottom.add_child(save_b)
+	var load_b := Button.new()
+	load_b.text = "Načíst"
+	load_b.position = Vector2(W - 90, 4)
+	load_b.pressed.connect(_on_load)
+	_style_button(load_b)
+	bottom.add_child(load_b)
+
+	speech_panel = PanelContainer.new()
+	speech_panel.position = Vector2(40, 16)
+	speech_panel.size = Vector2(880, 10)
+	speech_panel.visible = false
+	speech_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ssb := StyleBoxFlat.new()
+	ssb.bg_color = Color(0.1, 0.07, 0.05, 0.9)
+	ssb.border_color = Color("#d9a441")
+	ssb.set_border_width_all(2)
+	ssb.set_corner_radius_all(10)
+	ssb.shadow_color = Color(0, 0, 0, 0.4)
+	ssb.shadow_size = 6
+	speech_panel.add_theme_stylebox_override("panel", ssb)
+	add_child(speech_panel)
+	var m := MarginContainer.new()
+	m.add_theme_constant_override("margin_left", 14)
+	m.add_theme_constant_override("margin_right", 14)
+	m.add_theme_constant_override("margin_top", 10)
+	m.add_theme_constant_override("margin_bottom", 10)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	speech_panel.add_child(m)
+	speech_label = RichTextLabel.new()
+	speech_label.bbcode_enabled = true
+	speech_label.fit_content = true
+	speech_label.scroll_active = false
+	speech_label.custom_minimum_size = Vector2(850, 0)
+	speech_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.add_child(speech_label)
+
+	choice_panel = PanelContainer.new()
+	choice_panel.visible = false
+	var csb := StyleBoxFlat.new()
+	csb.bg_color = Color(0.1, 0.07, 0.05, 0.96)
+	csb.border_color = Color("#ffd166")
+	csb.set_border_width_all(2)
+	csb.set_corner_radius_all(8)
+	choice_panel.add_theme_stylebox_override("panel", csb)
+	add_child(choice_panel)
+	var cm := MarginContainer.new()
+	cm.add_theme_constant_override("margin_left", 14)
+	cm.add_theme_constant_override("margin_right", 14)
+	cm.add_theme_constant_override("margin_top", 10)
+	cm.add_theme_constant_override("margin_bottom", 10)
+	choice_panel.add_child(cm)
+	choice_box = VBoxContainer.new()
+	choice_box.add_theme_constant_override("separation", 6)
+	cm.add_child(choice_box)
+
+
+func _style_button(b: Button) -> void:
+	for st in ["normal", "hover", "pressed"]:
+		var sbx := StyleBoxFlat.new()
+		sbx.bg_color = {"normal": Color("#4a3626"), "hover": Color("#6a4c33"), "pressed": Color("#8a6a3a")}[st]
+		sbx.border_color = Color("#d9a441")
+		sbx.set_border_width_all(1)
+		sbx.set_corner_radius_all(6)
+		sbx.content_margin_left = 10
+		sbx.content_margin_right = 10
+		sbx.content_margin_top = 4
+		sbx.content_margin_bottom = 4
+		b.add_theme_stylebox_override(st, sbx)
+	b.add_theme_color_override("font_color", Color("#f5e6c4"))
+	b.add_theme_color_override("font_hover_color", Color("#ffffff"))
+
+
+func _refresh_inventory() -> void:
+	for c in inv_box.get_children():
+		inv_box.remove_child(c)
+		c.queue_free()
+	for id in GameState.inventory:
+		inv_box.add_child(_make_slot(id))
+
+
+func _make_slot(id: String) -> PanelContainer:
+	var sel := (id == selected_item)
+	var slot := PanelContainer.new()
+	slot.custom_minimum_size = Vector2(94, 86)
+	slot.mouse_filter = Control.MOUSE_FILTER_STOP
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color("#5a4128") if sel else Color("#3a2b1f")
+	st.border_color = Color("#ffd166") if sel else Color("#7a5a36")
+	st.set_border_width_all(3 if sel else 1)
+	st.set_corner_radius_all(8)
+	st.content_margin_left = 4
+	st.content_margin_right = 4
+	st.content_margin_top = 3
+	st.content_margin_bottom = 3
+	slot.add_theme_stylebox_override("panel", st)
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_theme_constant_override("separation", 0)
+	slot.add_child(v)
+	var tex := TextureRect.new()
+	tex.texture = get_tex("icon_" + id)
+	tex.custom_minimum_size = Vector2(54, 54)
+	tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(tex)
+	var cap := Label.new()
+	cap.text = str(items[id]["name"])
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cap.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cap.custom_minimum_size = Vector2(86, 28)
+	cap.add_theme_font_size_override("font_size", 11)
+	cap.add_theme_color_override("font_color", Color("#ffe9b0") if sel else Color("#e8d8b8"))
+	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(cap)
+	slot.tooltip_text = str(items[id]["desc"])
+	slot.gui_input.connect(_on_slot_input.bind(id))
+	slot.mouse_entered.connect(_on_slot_hover.bind(id))
+	slot.mouse_exited.connect(_on_slot_hover.bind(""))
+	return slot
+
+
+func _on_slot_hover(id: String) -> void:
+	hover_text = str(items[id]["name"]) if id != "" else ""
+	_refresh_hover()
+
+
+func _on_slot_input(event: InputEvent, id: String) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			_on_item_pressed(id)
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			_on_item_input(event, id)
+
+
+func _refresh_hover() -> void:
+	var t := ""
+	if selected_item != "":
+		t = "Použít: " + str(items[selected_item]["name"])
+		if hover_text != "":
+			t += "  →  " + hover_text
+	else:
+		t = hover_text
+	hover_label.text = t
+
+
+func _on_item_pressed(id: String) -> void:
+	if busy or game_over:
+		return
+	if selected_item == "":
+		selected_item = id
+	elif selected_item == id:
+		selected_item = ""
+	else:
+		var other := selected_item
+		selected_item = ""
+		var comb: Dictionary = items[other].get("combine", {})
+		_refresh_inventory()
+		_refresh_hover()
+		if comb.has(id):
+			await run_actions(comb[id])
+		else:
+			await run_actions([{"say": "To k sobě nepasuje."}])
+		return
+	_refresh_inventory()
+	_refresh_hover()
+
+
+func _on_item_input(event: InputEvent, id: String) -> void:
+	if busy or game_over:
+		return
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		await run_actions([{"say": items[id]["desc"]}])
+
+
+func _on_voice_toggle() -> void:
+	voice_on = not voice_on
+	voice_btn.text = "Hlas: ano" if voice_on else "Hlas: ne"
+	if not voice_on:
+		_stop_voice()
+
+
+func _on_save() -> void:
+	if busy or game_over:
+		return
+	GameState.save_game(player_pos)
+	hover_label.text = "Hra uložena."
+
+
+func _on_load() -> void:
+	if busy:
+		return
+	if GameState.load_game():
+		selected_item = ""
+		game_over = false
+		await enter_room(GameState.room, GameState.saved_pos, false)
+	else:
+		hover_label.text = "Žádná uložená hra."
+
+
+# ---------------------------------------------------------------- vstup
+
+func _input(event: InputEvent) -> void:
+	if waiting_text:
+		var go := false
+		if event is InputEventMouseButton and event.pressed:
+			go = true
+		elif event is InputEventKey and event.pressed and not event.echo \
+				and (event.keycode == KEY_SPACE or event.keycode == KEY_ENTER):
+			go = true
+		if go:
+			get_viewport().set_input_as_handled()
+			advance.emit()
+		return
+	if choice_panel != null and choice_panel.visible and event is InputEventKey and event.pressed and not event.echo:
+		var n: int = event.keycode - KEY_1
+		if n >= 0 and n < choice_box.get_child_count():
+			dialog_choice.emit(n)
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F1:
+		debug = not debug
+		stage.queue_redraw()
+
+
+func _on_stage_input(event: InputEvent) -> void:
+	if busy or game_over:
+		return
+	if event is InputEventMouseMotion:
+		var h := hotspot_at(event.position)
+		hover_text = "" if h.is_empty() else str(h["name"])
+		_refresh_hover()
+	elif event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			_on_click(event.position, false)
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			_on_click(event.position, true)
+
+
+func hotspot_at(pos: Vector2) -> Dictionary:
+	var hs: Array = room.get("hotspots", [])
+	for i in range(hs.size() - 1, -1, -1):
+		var h: Dictionary = hs[i]
+		if GameState.has_flag("hid_" + str(h["id"])):
+			continue
+		if not GameState.check(h.get("if", "")):
+			continue
+		var r: Array = h["rect"]
+		if Rect2(r[0], r[1], r[2], r[3]).has_point(pos):
+			return h
+	return {}
+
+
+func _clamp_walk(p: Vector2) -> Vector2:
+	var w: Array = room.get("walk", [20, 330, 940, 460])
+	return Vector2(clampf(p.x, w[0], w[2]), clampf(p.y, w[1], w[3]))
+
+
+func _on_click(pos: Vector2, right: bool) -> void:
+	click_token += 1
+	var token := click_token
+	var h := hotspot_at(pos)
+	if right:
+		if not h.is_empty():
+			await run_actions(h.get("look", [{"say": "Nic zvláštního."}]))
+		return
+	if h.is_empty():
+		await walk_to(_clamp_walk(pos))
+		return
+	var tgt := _clamp_walk(pos)
+	if h.has("walk_to"):
+		tgt = Vector2(h["walk_to"][0], h["walk_to"][1])
+	await walk_to(tgt)
+	if token != click_token:
+		return
+	var acts: Array
+	if selected_item != "":
+		var ui: Dictionary = h.get("use_item", {})
+		acts = ui.get(selected_item, [{"say": "To nejde. Aspoň ne takhle."}])
+		selected_item = ""
+		_refresh_inventory()
+		_refresh_hover()
+	elif h.has("use"):
+		acts = h["use"]
+	else:
+		acts = h.get("look", [{"say": "S tím nic nenadělám."}])
+	await run_actions(acts)
+
+
+# ---------------------------------------------------------------- pohyb
+
+func walk_to(target: Vector2) -> void:
+	player_target = target
+	if player_pos.distance_to(target) < 3.0:
+		return
+	walking = true
+	await arrived
+
+
+func _process(delta: float) -> void:
+	anim_t += delta
+	cloud_x = fmod(cloud_x + 7.0 * delta, 960.0)
+	if walking:
+		walk_t += delta
+		var d := player_target - player_pos
+		var step := WALK_SPEED * delta
+		if d.length() <= step:
+			player_pos = player_target
+			walking = false
+			arrived.emit()
+		else:
+			player_pos += d.normalized() * step
+			walk_dist += step
+			if absf(d.x) > 1.0:
+				facing = 1 if d.x > 0.0 else -1
+	stage.queue_redraw()
+
+
+func get_tex(n: String) -> Texture2D:
+	if _tex_cache.has(n):
+		return _tex_cache[n]
+	var path := "res://art/%s.png" % n
+	var t: Texture2D = null
+	if ResourceLoader.exists(path):
+		t = load(path)
+	elif FileAccess.file_exists(path):
+		var img := Image.load_from_file(path)
+		if img != null:
+			t = ImageTexture.create_from_image(img)
+	_tex_cache[n] = t
+	return t
+
+
+# ---------------------------------------------------------------- místnosti
+
+func enter_room(id: String, at = null, run_enter: bool = true) -> void:
+	room_id = id
+	GameState.room = id
+	room = rooms[id]
+	var s: Array = at if at != null else room.get("start", [100, 400])
+	player_pos = Vector2(s[0], s[1])
+	player_target = player_pos
+	walking = false
+	hover_text = ""
+	_refresh_hover()
+	_refresh_inventory()
+	stage.queue_redraw()
+	if run_enter and room.has("on_enter"):
+		await run_actions(room["on_enter"])
+
+
+# ---------------------------------------------------------------- akce
+
+func run_actions(actions: Array) -> void:
+	var was_busy := busy
+	if not was_busy:
+		_room_switched = false
+	busy = true
+	for a in actions:
+		if game_over or _room_switched:
+			break
+		await _run_action(a)
+	busy = was_busy
+
+
+func _run_action(a: Dictionary) -> void:
+	if a.has("say"):
+		await say(str(a.get("who", "Venda")), str(a["say"]))
+	elif a.has("set"):
+		GameState.set_flag(a["set"])
+	elif a.has("unset"):
+		GameState.set_flag(a["unset"], false)
+	elif a.has("give"):
+		GameState.add_item(a["give"])
+		_refresh_inventory()
+		stage.queue_redraw()
+		await say("", "Získal jsem: " + str(items[a["give"]]["name"]) + ".")
+	elif a.has("take_away"):
+		GameState.remove_item(a["take_away"])
+		_refresh_inventory()
+	elif a.has("hide"):
+		GameState.set_flag("hid_" + str(a["hide"]))
+		stage.queue_redraw()
+	elif a.has("show"):
+		GameState.set_flag("hid_" + str(a["show"]), false)
+		stage.queue_redraw()
+	elif a.has("if"):
+		var branch := "then" if GameState.check(str(a["if"])) else "else"
+		if a.has(branch):
+			await run_actions(a[branch])
+	elif a.has("goto"):
+		await enter_room(str(a["goto"]), a.get("at", null))
+		_room_switched = true
+	elif a.has("dialog"):
+		await run_dialog(str(a["dialog"]))
+	elif a.has("walk"):
+		await walk_to(Vector2(a["walk"][0], a["walk"][1]))
+	elif a.has("end"):
+		await say("", str(a["end"]))
+		game_over = true
+
+
+func say(who: String, text: String) -> void:
+	var t: String
+	if who == "":
+		t = "[i]%s[/i]" % text
+	else:
+		var col := "#ffd166" if who == "Venda" else "#a8dadc"
+		t = "[color=%s][b]%s:[/b][/color] %s" % [col, who, text]
+	speech_label.text = t
+	speech_panel.size = Vector2(880, 10)
+	speech_panel.visible = true
+	waiting_text = true
+	_speak(who, text)
+	await advance
+	waiting_text = false
+	_stop_voice()
+	speech_panel.visible = false
+
+
+# ---------------------------------------------------------------- dialogy
+
+func run_dialog(id: String) -> void:
+	var d: Dictionary = dialogs[id]
+	var npc: String = d.get("npc", "???")
+	var node_id: String = d.get("start", "start")
+	while node_id != "end":
+		var node: Dictionary = d["nodes"][node_id]
+		if node.has("text"):
+			await say(npc, str(node["text"]))
+		var choices: Array = []
+		for c in node.get("choices", []):
+			if GameState.check(c.get("if", "")):
+				choices.append(c)
+		if choices.is_empty():
+			break
+		var idx: int = await _ask(choices)
+		var ch: Dictionary = choices[idx]
+		await say("Venda", str(ch["text"]))
+		if ch.has("do"):
+			await run_actions(ch["do"])
+			if _room_switched or game_over:
+				break
+		node_id = str(ch.get("next", "end"))
+
+
+func _ask(choices: Array) -> int:
+	inv_box.visible = false
+	hover_label.visible = false
+	for c in choice_box.get_children():
+		choice_box.remove_child(c)
+		c.queue_free()
+	choice_panel.visible = false
+	for i in choices.size():
+		var b := Button.new()
+		b.text = "%d. %s" % [i + 1, choices[i]["text"]]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.custom_minimum_size = Vector2(W - 70, 0)
+		b.add_theme_font_size_override("font_size", 17)
+		b.pressed.connect(func(): dialog_choice.emit(i))
+		choice_box.add_child(b)
+	# panel se roztáhne podle obsahu a přilepí ke spodní hraně, takže se vždy vejdou všechny volby
+	choice_panel.position = Vector2(16, 0)
+	choice_panel.size = Vector2(W - 32, 0)
+	choice_panel.modulate.a = 0.0
+	choice_panel.visible = true
+	await get_tree().process_frame
+	await get_tree().process_frame
+	choice_panel.size = Vector2(W - 32, 0)
+	choice_panel.position = Vector2(16, maxf(8.0, H - 10.0 - choice_panel.size.y))
+	choice_panel.modulate.a = 1.0
+	var idx: int = await dialog_choice
+	choice_panel.visible = false
+	inv_box.visible = true
+	hover_label.visible = true
+	return idx
+
+
+# ---------------------------------------------------------------- kreslení
+
+func draw_stage(c: Control) -> void:
+	if room.is_empty():
+		return
+	if room.has("bg_img"):
+		_draw_painted(c)
+	else:
+		c.draw_rect(Rect2(0, 0, W, STAGE_H), Color(str(room.get("bg", "#000000"))))
+		_draw_shapes(c, false)
+		_draw_player_simple(c)
+		_draw_shapes(c, true)
+	if debug:
+		for h in room.get("hotspots", []):
+			var r: Array = h["rect"]
+			c.draw_rect(Rect2(r[0], r[1], r[2], r[3]), Color(1, 0, 0, 0.8), false, 2.0)
+
+
+func _draw_painted(c: Control) -> void:
+	var t: Texture2D
+	if room.has("sky_img"):
+		t = get_tex(room["sky_img"])
+		if t: c.draw_texture_rect(t, Rect2(0, 0, W, STAGE_H), false)
+	if room.has("clouds_img"):
+		t = get_tex(room["clouds_img"])
+		if t:
+			c.draw_texture_rect(t, Rect2(-cloud_x, 0, 960, 200), false)
+			c.draw_texture_rect(t, Rect2(960 - cloud_x, 0, 960, 200), false)
+	t = get_tex(room["bg_img"])
+	if t: c.draw_texture_rect(t, Rect2(0, 0, W, STAGE_H), false)
+	var behind: Array = []
+	var front: Array = []
+	for s in room.get("sprites", []):
+		if not GameState.check(str(s.get("if", ""))):
+			continue
+		if float(s["y"]) <= player_pos.y:
+			behind.append(s)
+		else:
+			front.append(s)
+	for s in behind:
+		_draw_sprite(c, s)
+	_draw_player(c)
+	for s in front:
+		_draw_sprite(c, s)
+	if room.has("fg_img"):
+		t = get_tex(room["fg_img"])
+		if t: c.draw_texture_rect(t, Rect2(0, 0, W, STAGE_H), false)
+
+
+func _draw_sprite(c: Control, s: Dictionary) -> void:
+	var frames: Array = s["frames"]
+	var idx := 0
+	if frames.size() > 1:
+		idx = int(anim_t / float(s.get("period", 0.7))) % frames.size()
+	var t := get_tex(str(frames[idx]))
+	if t == null:
+		return
+	var flip: float = -1.0 if s.get("flip", false) else 1.0
+	var sz := t.get_size() * 0.5
+	c.draw_set_transform(Vector2(s["x"], s["y"]), 0.0, Vector2(flip, 1.0))
+	c.draw_texture_rect(t, Rect2(-sz.x / 2.0, -sz.y, sz.x, sz.y), false)
+	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func _draw_player(c: Control) -> void:
+	var sc := clampf(remap(player_pos.y, 335.0, 465.0, 0.84, 1.06), 0.7, 1.2)
+	var sh := get_tex("shadow")
+	c.draw_set_transform(player_pos, 0.0, Vector2(0.5 * sc, 0.5 * sc))
+	if sh:
+		c.draw_texture(sh, Vector2(-100, -30))
+	var t: Texture2D
+	if walking:
+		t = get_tex("venda_walk_%d" % (int(walk_dist / STRIDE) % 8))
+	else:
+		t = get_tex("venda_idle" if int(anim_t / 1.4) % 2 == 0 else "venda_idle2")
+	if t:
+		c.draw_set_transform(player_pos, 0.0, Vector2(0.5 * sc * facing, 0.5 * sc))
+		c.draw_texture(t, Vector2(-100, -308))
+	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+func _draw_shapes(c: Control, fg: bool) -> void:
+	for s in room.get("shapes", []):
+		if bool(s.get("fg", false)) != fg:
+			continue
+		if not GameState.check(str(s.get("if", ""))):
+			continue
+		var col := Color(str(s.get("c", "#ffffff")))
+		match s["t"]:
+			"rect":
+				c.draw_rect(Rect2(s["x"], s["y"], s["w"], s["h"]), col)
+			"circle":
+				c.draw_circle(Vector2(s["x"], s["y"]), s["r"], col)
+			"line":
+				c.draw_line(Vector2(s["x1"], s["y1"]), Vector2(s["x2"], s["y2"]), col, s.get("w", 2))
+			"poly":
+				var pts := PackedVector2Array()
+				for p in s["p"]:
+					pts.append(Vector2(p[0], p[1]))
+				c.draw_colored_polygon(pts, col)
+
+
+func _draw_player_simple(c: Control) -> void:
+	var sc := clampf(remap(player_pos.y, 330.0, 470.0, 0.75, 1.1), 0.6, 1.2)
+	var bob := 0.0
+	if walking:
+		bob = absf(sin(walk_t * 12.0)) * 4.0 * sc
+	var p := player_pos
+	c.draw_set_transform(p, 0.0, Vector2(1.0, 0.3))
+	c.draw_circle(Vector2.ZERO, 24.0 * sc, Color(0, 0, 0, 0.3))
+	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	c.draw_rect(Rect2(p.x - 13 * sc, p.y - 36 * sc - bob, 11 * sc, 36 * sc), Color("#264653"))
+	c.draw_rect(Rect2(p.x + 2 * sc, p.y - 36 * sc + bob, 11 * sc, 36 * sc), Color("#264653"))
+	c.draw_rect(Rect2(p.x - 17 * sc, p.y - 80 * sc - bob, 34 * sc, 46 * sc), Color("#e76f51"))
+	c.draw_circle(Vector2(p.x, p.y - 94 * sc - bob), 15 * sc, Color("#f1c27d"))
+	c.draw_rect(Rect2(p.x - 15 * sc, p.y - 112 * sc - bob, 30 * sc, 9 * sc), Color("#5c3d2e"))
+	c.draw_circle(Vector2(p.x + 6 * sc * facing, p.y - 95 * sc - bob), 2.5 * sc, Color.BLACK)
+
+
+# ---------------------------------------------------------------- dabing
+
+## ID řádku = prvních 10 znaků md5 z "kdo|text" (stejný výpočet má tools/dabing/lines.py).
+func voice_id(who: String, text: String) -> String:
+	return (who + "|" + text).md5_text().substr(0, 10)
+
+
+func _load_voice(id: String) -> AudioStream:
+	for ext in ["mp3", "ogg"]:
+		var p := "res://audio/voice/%s.%s" % [id, ext]
+		if ResourceLoader.exists(p):
+			return load(p)
+		if FileAccess.file_exists(p):
+			var bytes := FileAccess.get_file_as_bytes(p)
+			if ext == "mp3":
+				var m := AudioStreamMP3.new()
+				m.data = bytes
+				return m
+			return AudioStreamOggVorbis.load_from_buffer(bytes)
+	return null
+
+
+func _speak(who: String, text: String) -> void:
+	if not voice_on:
+		return
+	var st := _load_voice(voice_id(who, text))
+	if st != null:
+		voice_player.stream = st
+		voice_player.play()
+		return
+	if tts_voices.size() > 0:
+		var cfg: Dictionary = voices_cfg.get(who, voices_cfg.get("", {}))
+		var plain := text.replace("„", "").replace("“", "")
+		DisplayServer.tts_speak(plain, tts_voices[0], 80, float(cfg.get("pitch", 1.0)), float(cfg.get("rate", 1.0)), 0, true)
+		return
+	if not _voice_warned:
+		_voice_warned = true
+		voice_btn.text = "Hlas: nedostupný"
+		push_warning("Dabing: chybí audio/voice/%s.ogg a systém nemá český TTS hlas." % voice_id(who, text))
+
+
+func _stop_voice() -> void:
+	if voice_player != null:
+		voice_player.stop()
+	if tts_voices.size() > 0:
+		DisplayServer.tts_stop()

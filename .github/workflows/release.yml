@@ -1,0 +1,77 @@
+name: Vydání (EXE, DEB, RPM)
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Verze (např. 1.0.0)"
+        default: "1.0.0"
+permissions:
+  contents: write
+env:
+  GODOT_VERSION: "4.3"
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verze
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then V="${GITHUB_REF_NAME#v}"; else V="${{ inputs.version }}"; fi
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+      - name: Nástroje (rpm, dpkg, zip)
+        run: sudo apt-get update && sudo apt-get install -y rpm zip unzip
+      - name: Godot + export šablony
+        run: |
+          B=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+          curl -fsSL -o godot.zip $B/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          curl -fsSL -o tpl.tpz $B/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          unzip -q godot.zip && sudo mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          mkdir -p ~/.local/share/godot/export_templates && unzip -q tpl.tpz -d /tmp/tpl
+          mv /tmp/tpl/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: Sestavení balíčků
+        run: ./packaging/build_all.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: balicky
+          path: |
+            build/*.deb
+            build/*.rpm
+            build/*.zip
+            build/chalupa.exe
+  windows-installer:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: balicky, path: dl }
+      - name: Instalátor (Inno Setup)
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then V="${GITHUB_REF_NAME#v}"; else V="${{ inputs.version }}"; fi
+          mkdir -p build && cp dl/chalupa.exe build/chalupa.exe
+          choco install innosetup -y --no-progress
+          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "/DAppVersion=$V" packaging/chalupa.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalator
+          path: build/*_setup.exe
+  release:
+    needs: [build, windows-installer]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: ls -R out
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.deb
+            out/*.rpm
+            out/*.zip
+            out/*_setup.exe
+          generate_release_notes: true
+          draft: ${{ github.event_name == 'workflow_dispatch' }}
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', inputs.version) }}

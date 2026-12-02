@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Vše najednou: export + DEB + RPM + ZIP pro Windows.  VERSION=1.0.0 GODOT=godot ./packaging/build_all.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export VERSION="${VERSION:-1.0.0}"
+./packaging/export.sh all
+./packaging/build_deb.sh
+./packaging/build_rpm.sh
+(cd build && zip -q "chalupa_${VERSION}_windows_x64.zip" chalupa.exe)
+echo; ls -la build/*.deb build/*.rpm build/*.zip build/chalupa.exe

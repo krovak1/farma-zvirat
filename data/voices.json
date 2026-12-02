@@ -1,0 +1,218 @@
+{
+ "": {
+  "pitch": 0.95,
+  "rate": 0.95,
+  "edge": {
+   "voice": "cs-CZ-AntoninNeural",
+   "pitch": "-5Hz",
+   "rate": "-5%"
+  },
+  "espeak": {
+   "v": "cs+m2",
+   "p": 45,
+   "s": 160
+  },
+  "neural": {
+   "speed": 0.95,
+   "pitch": 0.96
+  }
+ },
+ "Venda": {
+  "pitch": 1.0,
+  "rate": 1.0,
+  "edge": {
+   "voice": "cs-CZ-AntoninNeural",
+   "pitch": "+0Hz",
+   "rate": "+0%"
+  },
+  "espeak": {
+   "v": "cs+m3",
+   "p": 50,
+   "s": 175
+  },
+  "neural": {
+   "speed": 1.0,
+   "pitch": 1.0
+  }
+ },
+ "Šeptal": {
+  "pitch": 1.5,
+  "rate": 1.2,
+  "edge": {
+   "voice": "cs-CZ-AntoninNeural",
+   "pitch": "+25Hz",
+   "rate": "+10%"
+  },
+  "espeak": {
+   "v": "cs+m4",
+   "p": 72,
+   "s": 195
+  },
+  "neural": {
+   "speed": 1.1,
+   "pitch": 1.22
+  }
+ },
+ "Bonifác": {
+  "pitch": 0.6,
+  "rate": 0.85,
+  "edge": {
+   "voice": "cs-CZ-AntoninNeural",
+   "pitch": "-25Hz",
+   "rate": "-15%"
+  },
+  "espeak": {
+   "v": "cs+m7",
+   "p": 22,
+   "s": 150
+  },
+  "neural": {
+   "speed": 0.9,
+   "pitch": 0.8
+  }
+ },
+ "Zdeněk": {
+  "pitch": 0.8,
+  "rate": 0.8,
+  "edge": {
+   "voice": "cs-CZ-AntoninNeural",
+   "pitch": "-15Hz",
+   "rate": "-20%"
+  },
+  "espeak": {
+   "v": "cs+m5",
+   "p": 30,
+   "s": 140
+  },
+  "neural": {
+   "speed": 0.85,
+   "pitch": 0.88
+  }
+ },
+ "Ludva": {
+  "pitch": 0.85,
+  "rate": 0.9,
+  "edge": {
+   "voice": "cs-CZ-AntoninNeural",
+   "pitch": "-10Hz",
+   "rate": "-10%"
+  },
+  "espeak": {
+   "v": "cs+m6",
+   "p": 38,
+   "s": 155
+  },
+  "neural": {
+   "speed": 0.92,
+   "pitch": 0.93
+  }
+ },
+ "Karla": {
+  "pitch": 1.3,
+  "rate": 0.9,
+  "edge": {
+   "voice": "cs-CZ-VlastaNeural",
+   "pitch": "-5Hz",
+   "rate": "-10%"
+  },
+  "espeak": {
+   "v": "cs+f3",
+   "p": 56,
+   "s": 160
+  },
+  "neural": {
+   "speed": 0.95,
+   "pitch": 1.25
+  }
+ },
+ "Ovce": {
+  "pitch": 1.8,
+  "rate": 1.3,
+  "edge": {
+   "voice": "cs-CZ-VlastaNeural",
+   "pitch": "+40Hz",
+   "rate": "+20%"
+  },
+  "espeak": {
+   "v": "cs+f5",
+   "p": 82,
+   "s": 205
+  },
+  "neural": {
+   "speed": 1.15,
+   "pitch": 1.45
+  }
+ },
+ "Dr. Kalous": {
+  "pitch": 1.05,
+  "rate": 1.05,
+  "edge": {
+   "voice": "cs-CZ-AntoninNeural",
+   "pitch": "+5Hz",
+   "rate": "+5%"
+  },
+  "espeak": {
+   "v": "cs+m1",
+   "p": 58,
+   "s": 180
+  },
+  "neural": {
+   "speed": 1.05,
+   "pitch": 1.06
+  }
+ },
+ "Hospodský": {
+  "pitch": 0.85,
+  "rate": 0.95,
+  "edge": {
+   "voice": "cs-CZ-AntoninNeural",
+   "pitch": "-15Hz",
+   "rate": "-5%"
+  },
+  "espeak": {
+   "v": "cs+m6",
+   "p": 35,
+   "s": 160
+  },
+  "neural": {
+   "speed": 0.95,
+   "pitch": 0.86
+  }
+ },
+ "Božena": {
+  "pitch": 1.4,
+  "rate": 1.1,
+  "edge": {
+   "voice": "cs-CZ-VlastaNeural",
+   "pitch": "+25Hz",
+   "rate": "+15%"
+  },
+  "espeak": {
+   "v": "cs+f4",
+   "p": 70,
+   "s": 190
+  },
+  "neural": {
+   "speed": 1.1,
+   "pitch": 1.38
+  }
+ },
+ "Vrána": {
+  "pitch": 1.15,
+  "rate": 1.0,
+  "edge": {
+   "voice": "cs-CZ-VlastaNeural",
+   "pitch": "-10Hz",
+   "rate": "+0%"
+  },
+  "espeak": {
+   "v": "cs+f1",
+   "p": 45,
+   "s": 170
+  },
+  "neural": {
+   "speed": 1.0,
+   "pitch": 1.15
+  }
+ }
+}

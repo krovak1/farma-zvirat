@@ -1,0 +1,130 @@
+{
+ "prukaz": {
+  "name": "Služební průkaz",
+  "desc": "Průkaz inspektora okresní veterinární správy. Fotka je z doby, kdy jsem ještě věřil, že papíry rozhodují."
+ },
+ "dopis": {
+  "name": "Anonymní dopis",
+  "desc": "„Pane inspektore, Ludva není na dovolené. Podívejte se na hesla ve stodole. Ta původní jsou pod novou barvou. Přijďte, než to přemalují. – Vrána“"
+ },
+ "hrabe": {
+  "name": "Hrábě",
+  "desc": "Hrábě. Univerzální nástroj venkova: shrabou listí, vylovují z děr a odrážejí diskuse."
+ },
+ "kbelik": {
+  "name": "Kbelík s vodou",
+  "desc": "Kbelík ze studny. Voda je studená, což je na farmě jediná věc, která nikoho neposlouchá.",
+  "combine": {
+   "hadr": [
+    {
+     "say": "Namočil jsem hadr do kbelíku. Mokrý hadr: jediná zbraň, kterou smím nosit."
+    },
+    {
+     "take_away": "hadr"
+    },
+    {
+     "take_away": "kbelik"
+    },
+    {
+     "give": "mokry_hadr"
+    }
+   ]
+  }
+ },
+ "hadr": {
+  "name": "Hadr",
+  "desc": "Špinavý hadr z plotu. Bývalá utěrka, bývalá vlajka, dnes hadr.",
+  "combine": {
+   "kbelik": [
+    {
+     "say": "Namočil jsem hadr do kbelíku. Mokrý hadr: jediná zbraň, kterou smím nosit."
+    },
+    {
+     "take_away": "hadr"
+    },
+    {
+     "take_away": "kbelik"
+    },
+    {
+     "give": "mokry_hadr"
+    }
+   ]
+  }
+ },
+ "mokry_hadr": {
+  "name": "Mokrý hadr",
+  "desc": "Mokrý hadr. Vhodný k utírání, k pomstě i k důkazům."
+ },
+ "vypis": {
+  "name": "Výpis z katastru",
+  "desc": "Výpis z katastru nemovitostí. Vlastník: Ludva. Výbor v seznamu nefiguruje. Dokonce ani jako spolek."
+ },
+ "kniha": {
+  "name": "Pravá účetní kniha",
+  "desc": "Pravá kniha. Mléko: odvezeno do hotelu. Jablka: odvezena do hotelu. Zvířata: nespotřebováno nic."
+ },
+ "lahev": {
+  "name": "Prázdná láhev",
+  "desc": "Prázdná láhev s cedulkou „Lék na výbory“. Ludva měl smysl pro humor i pro nápravu."
+ },
+ "slivovice": {
+  "name": "Láhev slivovice",
+  "desc": "Ludvova domácí slivovice, 52 procent. Voní jako louka po bouřce, působí jako bouřka po louce."
+ },
+ "klicek": {
+  "name": "Malý klíček",
+  "desc": "Malý mosazný klíček na šňůrce. Takový, co patří do skříně, kterou nikdo nesmí otevřít."
+ },
+ "formular": {
+  "name": "Prázdný formulář",
+  "desc": "Úřední formulář „Potvrzení“. Zatím bez razítka, takže vlastně jen papír.",
+  "combine": {
+   "razitko": [
+    {
+     "say": "Orazítkoval jsem formulář a do kolonky „Důvod“ napsal: Povinný odpočinek (zvíře Zdeněk). Vypadá tak úředně, že by mu uvěřil i Bonifác."
+    },
+    {
+     "take_away": "formular"
+    },
+    {
+     "take_away": "razitko"
+    },
+    {
+     "give": "potvrzeni"
+    }
+   ]
+  }
+ },
+ "razitko": {
+  "name": "Razítko VÝBOR",
+  "desc": "Razítko s nápisem VÝBOR. Dokáže ze všeho udělat úřední věc. To je v tomhle podniku strašná moc.",
+  "combine": {
+   "formular": [
+    {
+     "say": "Orazítkoval jsem formulář a do kolonky „Důvod“ napsal: Povinný odpočinek (zvíře Zdeněk). Vypadá tak úředně, že by mu uvěřil i Bonifác."
+    },
+    {
+     "take_away": "formular"
+    },
+    {
+     "take_away": "razitko"
+    },
+    {
+     "give": "potvrzeni"
+    }
+   ]
+  }
+ },
+ "potvrzeni": {
+  "name": "Potvrzení o odpočinku",
+  "desc": "Potvrzení o povinném odpočinku, orazítkované. Nikdo na farmě netuší, že něco takového existuje."
+ },
+ "vejce": {
+  "name": "Vejce z bedny",
+  "desc": "Vejce s razítkem HOTEL. Vypadají jako obyčejná. Což je přesně ten problém."
+ },
+ "smlouva": {
+  "name": "Předběžná smlouva",
+  "desc": "Předběžná kupní smlouva s hotelem. Podpis „Ludva“ je psaný kopytem. Poznám prase podle písmena Š."
+ }
+}

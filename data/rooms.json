@@ -1,0 +1,2336 @@
+{
+ "dvorek": {
+  "name": "Dvůr farmy",
+  "start": [
+   160,
+   420
+  ],
+  "walk": [
+   20,
+   335,
+   940,
+   462
+  ],
+  "bg_img": "dvorek_bg",
+  "sky_img": "dvorek_sky",
+  "clouds_img": "dvorek_clouds",
+  "fg_img": "dvorek_fg",
+  "sprites": [
+   {
+    "frames": [
+     "goat_0",
+     "goat_1"
+    ],
+    "x": 718,
+    "y": 438,
+    "period": 0.8
+   },
+   {
+    "frames": [
+     "rake"
+    ],
+    "x": 487,
+    "y": 392,
+    "if": "!hid_hrabe"
+   },
+   {
+    "frames": [
+     "hadr"
+    ],
+    "x": 502,
+    "y": 318,
+    "if": "!hid_hadr"
+   },
+   {
+    "frames": [
+     "septal_0",
+     "septal_1"
+    ],
+    "x": 336,
+    "y": 366,
+    "period": 1.6
+   },
+   {
+    "frames": [
+     "bonifac_0",
+     "bonifac_1"
+    ],
+    "x": 560,
+    "y": 438,
+    "period": 1.4,
+    "if": "bonifac_here"
+   },
+   {
+    "frames": [
+     "vrana_0",
+     "vrana_1"
+    ],
+    "x": 358,
+    "y": 72,
+    "period": 2.4
+   }
+  ],
+  "on_enter": [
+   {
+    "if": "!intro_done",
+    "then": [
+     {
+      "set": "intro_done"
+     },
+     {
+      "say": "Červenec, jižní Morava. Farma Zlatý Klas. Z té farmy chodí už rok dokonalé papíry: žádné ztráty, žádné nemoci, žádné stížnosti."
+     },
+     {
+      "say": "Hlášení říká, že farmář Ludva je na dovolené. Nikdo ho ale neviděl a okresní veterinární správa nemá ráda věci, které jsou moc dokonalé."
+     },
+     {
+      "say": "Jsem inspektor Venda. Mám průkaz, tužku a špatný pocit."
+     },
+     {
+      "give": "prukaz"
+     },
+     {
+      "say": "Nejdřív schránka. Anonymní tipy chodí rády na poslední adresu."
+     }
+    ]
+   },
+   {
+    "if": "ludva_vypis",
+    "then": [
+     {
+      "if": "kniha_taken",
+      "then": [
+       {
+        "if": "ovce_ready",
+        "then": [
+         {
+          "if": "smlouva_taken",
+          "then": [
+           {
+            "if": "zdenek_ally",
+            "then": [
+             {
+              "if": "svedectvi",
+              "then": [
+               {
+                "if": "!finale_done",
+                "then": [
+                 {
+                  "set": "finale_done"
+                 },
+                 {
+                  "set": "bonifac_here"
+                 },
+                 {
+                  "say": "Na dvoře stojí kanec v zeleném kabátě s červenou šerpou a holí. Cylindr, medaile, výraz předsedy, který ví, že papíry jsou jeho."
+                 },
+                 {
+                  "dialog": "bonifac"
+                 },
+                 {
+                  "say": "Sobota, poledne. Stodola je nacpaná zvířaty, vzduch voní senem, trémou a politikou.",
+                  "who": ""
+                 },
+                 {
+                  "goto": "snem",
+                  "at": [
+                   130,
+                   440
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "chalupa",
+    "name": "Hlavní dům",
+    "rect": [
+     100,
+     90,
+     340,
+     250
+    ],
+    "look": [
+     {
+      "say": "Hlavní dům farmy. Nad dveřmi svítí nová cedulka „VÝBOR“. Pod ní prosvítá původní nápis „Ludva“."
+     }
+    ]
+   },
+   {
+    "id": "strom",
+    "name": "Ořešák",
+    "rect": [
+     645,
+     90,
+     190,
+     260
+    ],
+    "look": [
+     {
+      "say": "Starý ořešák. Dává stín, ořechy a občas i po hlavě. Jako každá instituce."
+     }
+    ]
+   },
+   {
+    "id": "studna",
+    "name": "Studna",
+    "rect": [
+     550,
+     220,
+     112,
+     142
+    ],
+    "walk_to": [
+     606,
+     385
+    ],
+    "look": [
+     {
+      "say": "Stará studna. Dole na laně visí kbelík. Voda v něm je jediná věc, kterou výbor ještě nezdanil."
+     }
+    ],
+    "use": [
+     {
+      "say": "Je to hluboké. Rukou se ani k půlce nedostanu."
+     }
+    ],
+    "use_item": {
+     "hrabe": [
+      {
+       "if": "kbelik_taken",
+       "then": [
+        {
+         "say": "Už tam nic není. Jen ozvěna a trocha ostudy."
+        }
+       ],
+       "else": [
+        {
+         "say": "Zachytím hráběmi lano a vytáhnu kbelík. Plný. Aspoň něco, co tu nikdo nezpochybní."
+        },
+        {
+         "give": "kbelik"
+        },
+        {
+         "set": "kbelik_taken"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "cesta",
+    "name": "Ke stodole",
+    "rect": [
+     890,
+     255,
+     70,
+     215
+    ],
+    "walk_to": [
+     905,
+     440
+    ],
+    "look": [
+     {
+      "say": "Cedule ukazuje ke stodole. Zbytek farmy se tváří, že tam nic zajímavého není. Což je poznávací znamení zajímavých míst."
+     }
+    ],
+    "use": [
+     {
+      "goto": "stodola",
+      "at": [
+       90,
+       430
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dvere",
+    "name": "Dveře do kanceláře",
+    "rect": [
+     246,
+     238,
+     56,
+     100
+    ],
+    "walk_to": [
+     276,
+     360
+    ],
+    "look": [
+     {
+      "say": "Dveře do kanceláře výboru. Zvonek chybí, zato je tu kukátko. Na druhé straně."
+     }
+    ],
+    "use": [
+     {
+      "if": "office_ok",
+      "then": [
+       {
+        "say": "Služební průkaz zabral. Šeptal ustoupil a dveře se otevřely, jako by se nic nedělo."
+       },
+       {
+        "goto": "kancelar",
+        "at": [
+         130,
+         425
+        ]
+       }
+      ],
+      "else": [
+       {
+        "say": "Zamčeno. A prase v buřince mě sleduje s výrazem, který říká: nejdřív rozhovor."
+       }
+      ]
+     }
+    ],
+    "use_item": {
+     "prukaz": [
+      {
+       "if": "office_ok",
+       "then": [
+        {
+         "say": "Služební průkaz zabral. Šeptal ustoupil a dveře se otevřely, jako by se nic nedělo."
+        },
+        {
+         "goto": "kancelar",
+         "at": [
+          130,
+          425
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": "Průkaz si nejdřív musím obhájit před Šeptalem. Je to vedoucí tajemník, nebo jak se tu tomu říká."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "septal",
+    "name": "Prase v buřince",
+    "rect": [
+     298,
+     290,
+     66,
+     78
+    ],
+    "walk_to": [
+     364,
+     400
+    ],
+    "look": [
+     {
+      "say": "Prase v buřince, vestě a brýlích. Drží podložku a tváří se, že každé zvíře na farmě mu dluží vysvětlení."
+     }
+    ],
+    "use": [
+     {
+      "if": "office_ok",
+      "then": [
+       {
+        "say": "Pět minut, pane inspektore. Ani vteřinu navíc.",
+        "who": "Šeptal"
+       }
+      ],
+      "else": [
+       {
+        "dialog": "septal"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "schranka",
+    "name": "Poštovní schránka",
+    "rect": [
+     18,
+     278,
+     52,
+     96
+    ],
+    "walk_to": [
+     90,
+     400
+    ],
+    "look": [
+     {
+      "say": "Rezavá schránka. Starší než já a pravděpodobně i než pošta."
+     }
+    ],
+    "use": [
+     {
+      "if": "dopis_taken",
+      "then": [
+       {
+        "say": "Prázdná. Jen pavouk, který se tváří, že tu bydlí legálně."
+       }
+      ],
+      "else": [
+       {
+        "say": "Něco tam je."
+       },
+       {
+        "give": "dopis"
+       },
+       {
+        "set": "dopis_taken"
+       },
+       {
+        "say": "Anonymní tip. Podepsaný „Vrána“. Tohle nepůjde do spisu, tohle půjde do kapsy."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "do_vsi",
+    "name": "Cesta do vsi",
+    "rect": [
+     0,
+     388,
+     56,
+     82
+    ],
+    "walk_to": [
+     30,
+     440
+    ],
+    "look": [
+     {
+      "say": "Polní cesta do vsi. Na jejím konci stojí hospoda a pod ní se prý dějí věci, které by mohl pojmenovat jen konzultant."
+     }
+    ],
+    "use": [
+     {
+      "goto": "hospoda",
+      "at": [
+       110,
+       430
+      ]
+     }
+    ]
+   },
+   {
+    "id": "karla",
+    "name": "Koza Karla",
+    "rect": [
+     690,
+     392,
+     62,
+     48
+    ],
+    "walk_to": [
+     664,
+     444
+    ],
+    "look": [
+     {
+      "say": "Koza Karla, jak jí říkají tabulky na plotě. Pohled má jako stará učitelka, která si pamatuje všechny pravdy a všechny omyly."
+     }
+    ],
+    "use": [
+     {
+      "dialog": "karla"
+     }
+    ],
+    "use_item": {
+     "dopis": [
+      {
+       "say": "Karla dopis jedním soustem zhltla. Naštěstí si ho pamatuju: hesla ve stodole, pod novou barvou."
+      },
+      {
+       "take_away": "dopis"
+      }
+     ],
+     "hadr": [
+      {
+       "say": "Karla hadr okamžitě ochutnala. Beru ho zpátky, než se z něj stane oběd."
+      }
+     ],
+     "kbelik": [
+      {
+       "say": "Karla se napila. Vděčně zamekala. Alespoň někdo tu poděkuje."
+      }
+     ],
+     "hrabe": [
+      {
+       "say": "Karla se na hrábě podívala, jako bych jí nabízel kariéru v účetnictví."
+      }
+     ]
+    }
+   },
+   {
+    "id": "hrabe",
+    "name": "Hrábě",
+    "rect": [
+     455,
+     364,
+     64,
+     28
+    ],
+    "walk_to": [
+     490,
+     410
+    ],
+    "look": [
+     {
+      "say": "Hrábě. Někdo je tu nechal ležet. Na farmě, kde je všechno evidované, je to podezřele nenápadné."
+     }
+    ],
+    "use": [
+     {
+      "give": "hrabe"
+     },
+     {
+      "hide": "hrabe"
+     }
+    ]
+   },
+   {
+    "id": "vrana",
+    "name": "Vrána na komíně",
+    "rect": [
+     338,
+     40,
+     40,
+     36
+    ],
+    "walk_to": [
+     330,
+     352
+    ],
+    "look": [
+     {
+      "say": "Vrána na komíně. Dívá se na všechno a nic nerozhoduje. Ideální pracovní poměr."
+     }
+    ],
+    "use": [
+     {
+      "dialog": "vrana"
+     }
+    ]
+   },
+   {
+    "id": "hadr",
+    "name": "Hadr na plotě",
+    "rect": [
+     486,
+     296,
+     32,
+     30
+    ],
+    "walk_to": [
+     502,
+     345
+    ],
+    "look": [
+     {
+      "say": "Hadr přehozený přes plot. Starý, mastný, ale statečný."
+     }
+    ],
+    "use": [
+     {
+      "give": "hadr"
+     },
+     {
+      "hide": "hadr"
+     }
+    ]
+   }
+  ]
+ },
+ "stodola": {
+  "name": "Stodola",
+  "start": [
+   90,
+   430
+  ],
+  "walk": [
+   20,
+   345,
+   940,
+   462
+  ],
+  "bg_img": "stodola_bg",
+  "sky_img": "dvorek_sky",
+  "clouds_img": "dvorek_clouds",
+  "fg_img": "dvorek_fg",
+  "sprites": [
+   {
+    "frames": [
+     "hesla_new"
+    ],
+    "x": 213,
+    "y": 308,
+    "if": "!hesla_odhalena"
+   },
+   {
+    "frames": [
+     "hesla_old"
+    ],
+    "x": 213,
+    "y": 308,
+    "if": "hesla_odhalena"
+   },
+   {
+    "frames": [
+     "zdenek_0",
+     "zdenek_1"
+    ],
+    "x": 706,
+    "y": 440,
+    "period": 1.1
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "hesla",
+    "name": "Hesla farmy",
+    "rect": [
+     92,
+     184,
+     242,
+     134
+    ],
+    "walk_to": [
+     214,
+     400
+    ],
+    "look": [
+     {
+      "if": "hesla_odhalena",
+      "then": [
+       {
+        "say": "Pod mléčnou barvou se objevilo Ludvovo písmo, psané dehtem. To nové jsou jen kecy přemalované navrch."
+       }
+      ],
+      "else": [
+       {
+        "say": "„Výbor rozhoduje, ostatní souhlasí.“ Hesla jsou psána čerstvě a rovně. Podezřele rovně. Bez jediné skvrny."
+       }
+      ]
+     }
+    ],
+    "use": [
+     {
+      "if": "hesla_odhalena",
+      "then": [
+       {
+        "say": "Opisuju si to do notesu. Poslední řádek je z toho nejzajímavější."
+       }
+      ],
+      "else": [
+       {
+        "say": "Zkusím nehtem. Barva je měkká a lepí se na prst. Mléčná barva, nebo něco, co se smývá vodou."
+       }
+      ]
+     }
+    ],
+    "use_item": {
+     "mokry_hadr": [
+      {
+       "if": "hesla_odhalena",
+       "then": [
+        {
+         "say": "Víc už se smývat nedá. Zbytek je dehet a dehet drží."
+        }
+       ],
+       "else": [
+        {
+         "say": "Přejedu hadrem po prvním řádku. Mléčná barva se rozpouští a pod ní se objevuje jiné písmo, tmavé, ručně psané dehtem."
+        },
+        {
+         "say": "Pár tahů a je to celé. Nová hesla zmizela, starý text svítí jako zapomenutá pravda."
+        },
+        {
+         "set": "hesla_odhalena"
+        },
+        {
+         "say": "„Zmizím-li, hledejte pod kobercem v kanceláři.“ Ludva věděl, že jednou přijde dozorce. Škoda, že přišel až tak pozdě."
+        }
+       ]
+      }
+     ],
+     "hadr": [
+      {
+       "say": "Suchým hadrem to nepůjde. Potřebuju vodu."
+      }
+     ],
+     "kbelik": [
+      {
+       "say": "Voda sama stěnu neumyje. Potřebuju něco, čím to otřu."
+      }
+     ],
+     "prukaz": [
+      {
+       "say": "Průkaz na stěnu nemá smysl. Zdi nejsou ve výboru."
+      }
+     ]
+    }
+   },
+   {
+    "id": "vrata",
+    "name": "Vrata stodoly",
+    "rect": [
+     356,
+     196,
+     164,
+     146
+    ],
+    "walk_to": [
+     440,
+     372
+    ],
+    "look": [
+     {
+      "say": "Vrata stodoly. Na řetězu visí cedulka: „Inventura. Nerušit.“ Zevnitř se ozývá ticho. Ticho s funěním."
+     }
+    ],
+    "use": [
+     {
+      "if": "zdenek_ally",
+      "then": [
+       {
+        "say": "Zdeněk přišel, mrkl na cedulku „Inventura“ a jedním kopnutím přetrhl řetěz. Vrata se rozlétla a uvnitř to voní zrním a slepicemi.",
+        "who": ""
+       },
+       {
+        "goto": "sypka",
+        "at": [
+         110,
+         440
+        ]
+       }
+      ],
+      "else": [
+       {
+        "say": "Zamčeno řetězem. Cedulka říká inventura. Já říkám otázka. Potřebuju někoho, komu řetěz nevadí."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "k_chlevu",
+    "name": "K chlévu",
+    "rect": [
+     900,
+     250,
+     60,
+     220
+    ],
+    "walk_to": [
+     925,
+     440
+    ],
+    "look": [
+     {
+      "say": "Cesta k chlévu. Zvuk z té strany je slyšet už odsud: „Výbor dobrý! Výbor dobrý!“"
+     }
+    ],
+    "use": [
+     {
+      "goto": "chlev",
+      "at": [
+       90,
+       430
+      ]
+     }
+    ]
+   },
+   {
+    "id": "zdenek",
+    "name": "Kůň Zdeněk",
+    "rect": [
+     640,
+     380,
+     140,
+     70
+    ],
+    "walk_to": [
+     620,
+     450
+    ],
+    "look": [
+     {
+      "say": "Kůň Zdeněk. Sváží seno, uhýbá očima a vypadá, že mu nikdo nikdy neřekl, že může přestat."
+     }
+    ],
+    "use": [
+     {
+      "if": "zdenek_ally",
+      "then": [
+       {
+        "say": "Mám volno. Divné. Kam s rukama? Kopyty. Kam s kopyty?",
+        "who": "Zdeněk"
+       }
+      ],
+      "else": [
+       {
+        "dialog": "zdenek"
+       }
+      ]
+     }
+    ],
+    "use_item": {
+     "potvrzeni": [
+      {
+       "say": "Zdeněk si potvrzení přečetl třikrát. Pak čtvrtkrát, nahlas.",
+       "who": ""
+      },
+      {
+       "say": "Povinný odpočinek? Mně? Nikdo mi nikdy neřekl, že existuje. A že je povinný.",
+       "who": "Zdeněk"
+      },
+      {
+       "say": "Na valné hromadě budu mluvit. Poprvé v životě mi nikdo nesmí říct, že mám dřít.",
+       "who": "Zdeněk"
+      },
+      {
+       "take_away": "potvrzeni"
+      },
+      {
+       "set": "zdenek_ally"
+      }
+     ]
+    }
+   },
+   {
+    "id": "zebrik",
+    "name": "Žebřík",
+    "rect": [
+     556,
+     212,
+     52,
+     130
+    ],
+    "look": [
+     {
+      "say": "Žebřík k půdnímu oknu. Chybí příčle, takže ho vlastně nikdo nepoužívá. Moc dobře pro výbor."
+     }
+    ]
+   },
+   {
+    "id": "zpet",
+    "name": "Zpátky na dvůr",
+    "rect": [
+     0,
+     340,
+     50,
+     130
+    ],
+    "walk_to": [
+     30,
+     430
+    ],
+    "look": [
+     {
+      "say": "Cesta zpátky na dvůr farmy."
+     }
+    ],
+    "use": [
+     {
+      "goto": "dvorek",
+      "at": [
+       850,
+       440
+      ]
+     }
+    ]
+   },
+   {
+    "id": "seno",
+    "name": "Balíky sena",
+    "rect": [
+     628,
+     316,
+     80,
+     56
+    ],
+    "look": [
+     {
+      "say": "Balíky sena. Zde se nic neskrývá. Dobře, jeden hmyzí zástupce."
+     }
+    ]
+   },
+   {
+    "id": "koryto",
+    "name": "Koryto",
+    "rect": [
+     768,
+     370,
+     120,
+     36
+    ],
+    "look": [
+     {
+      "say": "Koryto. Poloprázdné. Spravedlivě rozdělená voda: každý má dost, ale nikdo nemá víc."
+     }
+    ]
+   },
+   {
+    "id": "vidle",
+    "name": "Vidle",
+    "rect": [
+     326,
+     222,
+     30,
+     118
+    ],
+    "look": [
+     {
+      "say": "Vidle opřené o zeď. Přístroj, který na vsi plní funkci řečnické otázky."
+     }
+    ]
+   }
+  ]
+ },
+ "kancelar": {
+  "name": "Kancelář výboru",
+  "start": [
+   130,
+   425
+  ],
+  "walk": [
+   30,
+   345,
+   930,
+   462
+  ],
+  "bg_img": "kancelar_bg",
+  "sprites": [
+   {
+    "frames": [
+     "rug"
+    ],
+    "x": 458,
+    "y": 452,
+    "if": "!koberec_odsunut"
+   },
+   {
+    "frames": [
+     "rug_moved"
+    ],
+    "x": 372,
+    "y": 452,
+    "if": "koberec_odsunut"
+   }
+  ],
+  "on_enter": [
+   {
+    "if": "!office_visited",
+    "then": [
+     {
+      "set": "office_visited"
+     },
+     {
+      "say": "Pět minut, řekl. Pět minut na to, aby zvíře vysvětlilo, kam zmizel člověk."
+     },
+     {
+      "say": "Ten, kdo tu bydlí, má rád zelenou lampu, zlaté rámy a dokonalé spisy. A podle výrazu na portrétu i dokonalé zvíře."
+     }
+    ]
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "police",
+    "name": "Police s pořadači",
+    "rect": [
+     90,
+     64,
+     206,
+     248
+    ],
+    "walk_to": [
+     190,
+     400
+    ],
+    "look": [
+     {
+      "say": "Pořadače s nápisy „Mléko 1“, „Mléko 2“, „Jablka (neexistující)“ a „Přijato. Odmítnuto. Přijato.“"
+     }
+    ],
+    "use": [
+     {
+      "say": "Listuju. Výkazy jsou bezchybné. Žádná škrtnutá číslice, žádná kapka kávy. U hospodářství je dokonalost podezřelejší než špína."
+     }
+    ]
+   },
+   {
+    "id": "okno",
+    "name": "Okno",
+    "rect": [
+     634,
+     46,
+     176,
+     174
+    ],
+    "look": [
+     {
+      "say": "Okno do dvora. Vidím Šeptala, jak si přehazuje podložku z ruky do ruky. Nervózní prase."
+     }
+    ]
+   },
+   {
+    "id": "stul",
+    "name": "Pracovní stůl",
+    "rect": [
+     364,
+     296,
+     304,
+     86
+    ],
+    "walk_to": [
+     520,
+     400
+    ],
+    "look": [
+     {
+      "say": "Dubový stůl, zelená lampa, účetní kniha. Papíry leží přesně rovnoběžně. To nedělá nikdo, kdo nemá co skrývat."
+     }
+    ],
+    "use": [
+     {
+      "say": "V knize je řádek: „Farmář Ludva – status: na dovolené (neplacené, neomezené).“ Pod tím někdo napsal tužkou „Zatím.“"
+     }
+    ]
+   },
+   {
+    "id": "portret",
+    "name": "Portrét kance",
+    "rect": [
+     418,
+     58,
+     132,
+     140
+    ],
+    "look": [
+     {
+      "say": "Portrét předsedy výboru, kance Bonifáce. Medaile si evidentně namaloval sám. Pod rámem visí cedulka „Kdo se ptá, nezná odpověď“."
+     }
+    ],
+    "walk_to": [
+     486,
+     400
+    ],
+    "use": [
+     {
+      "if": "portret_odsunut",
+      "then": [
+       {
+        "say": "Za rámem už nic není. Jen čistší čtverec zdi."
+       }
+      ],
+      "else": [
+       {
+        "say": "Opatrně posunu rám. Za portrétem je v dutině zdi malý klíček na šňůrce. Bonifác očividně věří, že portrét nikdo nezvedne."
+       },
+       {
+        "give": "klicek"
+       },
+       {
+        "set": "portret_odsunut"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dvere_ven",
+    "name": "Dveře ven",
+    "rect": [
+     2,
+     96,
+     80,
+     220
+    ],
+    "walk_to": [
+     110,
+     400
+    ],
+    "look": [
+     {
+      "say": "Dveře ven, na dvůr. Jediný východ, který se tu nehlídá, protože zvenku hlídá Šeptal."
+     }
+    ],
+    "use": [
+     {
+      "goto": "dvorek",
+      "at": [
+       300,
+       372
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vesak",
+    "name": "Věšák",
+    "rect": [
+     870,
+     100,
+     60,
+     210
+    ],
+    "look": [
+     {
+      "say": "Věšák s klobouky, kabátem a jedním chybějícím svědomím."
+     }
+    ]
+   },
+   {
+    "id": "skrin",
+    "name": "Skříň na spisy",
+    "rect": [
+     302,
+     146,
+     74,
+     166
+    ],
+    "walk_to": [
+     340,
+     400
+    ],
+    "look": [
+     {
+      "say": "Plechová skříň na spisy. Čtyři šuplíky, čtyři zámky a jeden suchý rošťák nahoře, který mi dává znamení, že to otevřít nepůjde."
+     }
+    ],
+    "use": [
+     {
+      "if": "skrin_otevrena",
+      "then": [
+       {
+        "say": "Šuplíky jsou prázdné, jen polštářky a pár spon."
+       }
+      ],
+      "else": [
+       {
+        "say": "Zamčeno. Zámek je malý a hodně jemný. Měl by na něj stačit malý klíč."
+       }
+      ]
+     }
+    ],
+    "use_item": {
+     "klicek": [
+      {
+       "if": "skrin_otevrena",
+       "then": [
+        {
+         "say": "Už je odemčeno."
+        }
+       ],
+       "else": [
+        {
+         "say": "Klíček zapadl jako ulitý. V horním šuplíku jsou formuláře, v dolním razítko VÝBOR. Beru z každého jeden."
+        },
+        {
+         "give": "formular"
+        },
+        {
+         "give": "razitko"
+        },
+        {
+         "set": "skrin_otevrena"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "koberec",
+    "name": "Koberec",
+    "rect": [
+     366,
+     392,
+     184,
+     62
+    ],
+    "walk_to": [
+     458,
+     464
+    ],
+    "if": "!koberec_odsunut",
+    "look": [
+     {
+      "say": "Červený koberec se zlatými kosočtverci. Moc velký na to, aby se přes něj dalo přejít, a moc čistý na to, aby po něm někdo chodil."
+     }
+    ],
+    "use": [
+     {
+      "if": "hesla_odhalena",
+      "then": [
+       {
+        "say": "Chytnu koberec za roh a odtáhnu. Pod ním je dřevěný poklop s železným kruhem."
+       },
+       {
+        "set": "koberec_odsunut"
+       }
+      ],
+      "else": [
+       {
+        "say": "Koberec jako koberec. Nemám důvod ho zvedat. Zatím."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "poklop",
+    "name": "Poklop v podlaze",
+    "rect": [
+     366,
+     400,
+     184,
+     54
+    ],
+    "walk_to": [
+     458,
+     464
+    ],
+    "if": "koberec_odsunut",
+    "look": [
+     {
+      "say": "Poklop v podlaze, s železným kruhem. Ten, kdo sem chodí, chodí potmě a rychle."
+     }
+    ],
+    "use": [
+     {
+      "say": "Zatáhnu za kruh. Zdola táhne chlad a starý hlas: „Venco? Pojď dolů, ale potichu. A nenos si svědky.“"
+     },
+     {
+      "say": "Ludva. Živý. Pod kanceláří výboru, na farmě, kde je všechno v pořádku."
+     },
+     {
+      "goto": "sklep",
+      "at": [
+       150,
+       430
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "chlev": {
+  "name": "Chlév",
+  "start": [
+   90,
+   430
+  ],
+  "walk": [
+   30,
+   345,
+   930,
+   462
+  ],
+  "bg_img": "chlev_bg",
+  "sprites": [
+   {
+    "frames": [
+     "ovce_0",
+     "ovce_1"
+    ],
+    "x": 470,
+    "y": 372,
+    "period": 1.7,
+    "if": "!ovce_ready"
+   },
+   {
+    "frames": [
+     "ovce_1",
+     "ovce_0"
+    ],
+    "x": 540,
+    "y": 380,
+    "period": 2.1,
+    "if": "!ovce_ready"
+   },
+   {
+    "frames": [
+     "ovce_0",
+     "ovce_1"
+    ],
+    "x": 610,
+    "y": 368,
+    "period": 2.6,
+    "if": "!ovce_ready"
+   },
+   {
+    "frames": [
+     "ovce_1",
+     "ovce_0"
+    ],
+    "x": 400,
+    "y": 392,
+    "period": 1.9,
+    "if": "!ovce_ready"
+   },
+   {
+    "frames": [
+     "ovce_0",
+     "ovce_1"
+    ],
+    "x": 520,
+    "y": 350,
+    "period": 3.0,
+    "if": "!ovce_ready"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "ovce",
+    "name": "Ovce",
+    "rect": [
+     380,
+     316,
+     280,
+     90
+    ],
+    "walk_to": [
+     360,
+     420
+    ],
+    "if": "!ovce_ready",
+    "look": [
+     {
+      "say": "Pět ovcí v teplé slámě. Opakují, co slyší. Zatím slyší jen výbor."
+     }
+    ],
+    "use": [
+     {
+      "dialog": "ovce"
+     }
+    ]
+   },
+   {
+    "id": "okno",
+    "name": "Okno",
+    "rect": [
+     700,
+     70,
+     150,
+     130
+    ],
+    "look": [
+     {
+      "say": "Okno do slunce. Odsud je dobře vidět, že na farmě jsou všichni zdraví, krom těch, kteří se ptají."
+     }
+    ]
+   },
+   {
+    "id": "slama",
+    "name": "Hromada slámy",
+    "rect": [
+     410,
+     326,
+     260,
+     52
+    ],
+    "walk_to": [
+     540,
+     408
+    ],
+    "look": [
+     {
+      "if": "ovce_ready",
+      "then": [
+       {
+        "say": "Hromada slámy. Pod ní něco tvrdého, hranatého a evidentně důležitého."
+       }
+      ],
+      "else": [
+       {
+        "say": "Hromada slámy a na ní ovce. Pod nimi cosi tvrdého, ale ovce se z teplého místa nehnou ani za účetní knihu."
+       }
+      ]
+     }
+    ],
+    "use": [
+     {
+      "if": "ovce_ready",
+      "then": [
+       {
+        "if": "kniha_taken",
+        "then": [
+         {
+          "say": "Pod slámou už nic není. Jen mravenci, kteří se tváří, že se nic nestalo."
+         }
+        ],
+        "else": [
+         {
+          "say": "Sáhnu pod slámu a vytáhnu tlustou knihu v černé vazbě. Pravé účetnictví: mléko, jablka, sýr, všechno odváženo do hotelu."
+         },
+         {
+          "give": "kniha"
+         },
+         {
+          "set": "kniha_taken"
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "say": "Ovce se na slámě uvelebily. Když je zvednu, budou protestovat. Zkusím je nejdřív přesvědčit."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "zlab",
+    "name": "Žlab",
+    "rect": [
+     60,
+     290,
+     210,
+     60
+    ],
+    "look": [
+     {
+      "say": "Žlab s vodou a senem. Spravedlivě poloprázdný pro všechny."
+     }
+    ]
+   },
+   {
+    "id": "cedule",
+    "name": "Cedule s heslem",
+    "rect": [
+     380,
+     170,
+     180,
+     70
+    ],
+    "look": [
+     {
+      "say": "„Hlasovat je radost. (ovce jsou pro)“ Takhle vypadá tajné hlasování, když ho organizuje někdo, kdo pozná výsledek předem."
+     }
+    ]
+   },
+   {
+    "id": "zpet",
+    "name": "Zpátky ke stodole",
+    "rect": [
+     0,
+     140,
+     50,
+     200
+    ],
+    "walk_to": [
+     30,
+     430
+    ],
+    "look": [
+     {
+      "say": "Dveře ven. Ke stodole."
+     }
+    ],
+    "use": [
+     {
+      "goto": "stodola",
+      "at": [
+       900,
+       440
+      ]
+     }
+    ]
+   },
+   {
+    "id": "balky",
+    "name": "Balíky sena",
+    "rect": [
+     850,
+     300,
+     100,
+     56
+    ],
+    "look": [
+     {
+      "say": "Balíky sena v rohu. Nic zajímavého, až na to, že se na nich podle šlapek někdo v noci scházel."
+     }
+    ]
+   }
+  ]
+ },
+ "sklep": {
+  "name": "Sklep",
+  "start": [
+   150,
+   430
+  ],
+  "walk": [
+   30,
+   342,
+   930,
+   462
+  ],
+  "bg_img": "sklep_bg",
+  "fg_img": "sklep_fg",
+  "sprites": [
+   {
+    "frames": [
+     "ludva_0",
+     "ludva_1"
+    ],
+    "x": 730,
+    "y": 334,
+    "period": 2.2
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "mriz",
+    "name": "Železná mříž",
+    "rect": [
+     594,
+     124,
+     272,
+     206
+    ],
+    "walk_to": [
+     620,
+     410
+    ],
+    "look": [
+     {
+      "say": "Železná mříž s těžkým zámkem. Vyrobená na to, aby tu někdo zůstal. A někdo tu zůstal."
+     }
+    ]
+   },
+   {
+    "id": "schody",
+    "name": "Schody nahoru",
+    "rect": [
+     20,
+     40,
+     190,
+     290
+    ],
+    "walk_to": [
+     170,
+     400
+    ],
+    "look": [
+     {
+      "say": "Dřevěné schody nahoru, do kanceláře. Každý schod vrže, jako by sloužil ve výboru."
+     }
+    ],
+    "use": [
+     {
+      "goto": "kancelar",
+      "at": [
+       458,
+       440
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ludva",
+    "name": "Farmář Ludva",
+    "rect": [
+     668,
+     150,
+     150,
+     185
+    ],
+    "walk_to": [
+     620,
+     410
+    ],
+    "look": [
+     {
+      "say": "Ludva za mřížemi. Plátěná košile, kšandy, knír a pohled, který říká: já ti to říkal."
+     }
+    ],
+    "use": [
+     {
+      "dialog": "ludva"
+     }
+    ]
+   },
+   {
+    "id": "police",
+    "name": "Police s lahvemi",
+    "rect": [
+     326,
+     90,
+     210,
+     130
+    ],
+    "look": [
+     {
+      "say": "Lahve z Ludvových ročníků. Víno, slivovice a jedna láhev s cedulkou „Lék na výbory“. Je prázdná."
+     }
+    ],
+    "walk_to": [
+     430,
+     410
+    ],
+    "use": [
+     {
+      "if": "lahev_taken",
+      "then": [
+       {
+        "say": "Víc prázdných lahví tu není. Jen ty plné, které zatím nikdo nepotřebuje."
+       }
+      ],
+      "else": [
+       {
+        "say": "Sundám prázdnou láhev s cedulkou „Lék na výbory“. Mohla by se ještě hodit."
+       },
+       {
+        "give": "lahev"
+       },
+       {
+        "set": "lahev_taken"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "sudy",
+    "name": "Sudy",
+    "rect": [
+     270,
+     280,
+     260,
+     80
+    ],
+    "walk_to": [
+     400,
+     410
+    ],
+    "look": [
+     {
+      "say": "Sudy. Dva jsou plné, jeden prázdný a jeden zdánlivě plný, ale zvonivě dutý. Jako pár hesel nahoře."
+     }
+    ],
+    "use": [
+     {
+      "say": "Sudy. Prostřední má kohoutek. Natočit bych něco mohl, kdybych měl do čeho."
+     }
+    ],
+    "use_item": {
+     "lahev": [
+      {
+       "say": "Odpustím z prostředního sudu. Ludvova domácí slivovice, 52 procent. Slušně voní a ošklivě pálí. Přesně to, co potřebuje pán, který nepije."
+      },
+      {
+       "take_away": "lahev"
+      },
+      {
+       "give": "slivovice"
+      }
+     ]
+    }
+   },
+   {
+    "id": "zamek",
+    "name": "Visací zámek",
+    "rect": [
+     834,
+     200,
+     34,
+     52
+    ],
+    "walk_to": [
+     800,
+     410
+    ],
+    "look": [
+     {
+      "say": "Nový těžký zámek. Klíč má podle Ludvy Bonifác. Takže zámek má v kapse někdo, kdo to prase hraje dobře."
+     }
+    ],
+    "use": [
+     {
+      "say": "Nepůjde. A kdybych Ludvu vysvobodil, výbor by přes noc zničil všechny důkazy. Nejdřív musím získat víc."
+     }
+    ]
+   }
+  ]
+ },
+ "snem": {
+  "name": "Valná hromada",
+  "start": [
+   130,
+   440
+  ],
+  "walk": [
+   30,
+   345,
+   930,
+   462
+  ],
+  "bg_img": "snem_bg",
+  "sprites": [
+   {
+    "frames": [
+     "bonifac_0",
+     "bonifac_1"
+    ],
+    "x": 440,
+    "y": 334,
+    "period": 1.4
+   },
+   {
+    "frames": [
+     "septal_0",
+     "septal_1"
+    ],
+    "x": 590,
+    "y": 338,
+    "period": 1.6
+   },
+   {
+    "frames": [
+     "ovce_0",
+     "ovce_1"
+    ],
+    "x": 130,
+    "y": 430,
+    "period": 1.8
+   },
+   {
+    "frames": [
+     "ovce_1",
+     "ovce_0"
+    ],
+    "x": 210,
+    "y": 444,
+    "period": 2.2
+   },
+   {
+    "frames": [
+     "ovce_0",
+     "ovce_1"
+    ],
+    "x": 290,
+    "y": 426,
+    "period": 2.6
+   },
+   {
+    "frames": [
+     "ovce_1",
+     "ovce_0"
+    ],
+    "x": 710,
+    "y": 432,
+    "period": 2.0
+   },
+   {
+    "frames": [
+     "zdenek_0",
+     "zdenek_1"
+    ],
+    "x": 800,
+    "y": 460,
+    "period": 1.1
+   },
+   {
+    "frames": [
+     "goat_0",
+     "goat_1"
+    ],
+    "x": 880,
+    "y": 380,
+    "period": 0.9
+   }
+  ],
+  "on_enter": [
+   {
+    "if": "!snem_done",
+    "then": [
+     {
+      "set": "snem_done"
+     },
+     {
+      "say": "Bonifác stojí na pódiu s holí, Šeptal drží listinu k hlasování. V první řadě sedí ovce a opakují si zkoušenou větu. Zdeněk se tváří, jako by ho někdo poprvé v životě požádal o názor.",
+      "who": ""
+     },
+     {
+      "dialog": "snem"
+     }
+    ]
+   }
+  ],
+  "hotspots": []
+ },
+ "hospoda": {
+  "name": "Hospoda U Zavřených dveří",
+  "start": [
+   110,
+   430
+  ],
+  "walk": [
+   30,
+   345,
+   930,
+   462
+  ],
+  "bg_img": "hospoda_bg",
+  "sprites": [
+   {
+    "frames": [
+     "kalous_0",
+     "kalous_1"
+    ],
+    "x": 480,
+    "y": 436,
+    "period": 2.6,
+    "if": "!kalous_tipsy"
+   },
+   {
+    "frames": [
+     "kalous_med"
+    ],
+    "x": 480,
+    "y": 436,
+    "if": "kalous_tipsy"
+   },
+   {
+    "frames": [
+     "hospodsky"
+    ],
+    "x": 760,
+    "y": 318
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "police",
+    "name": "Police s lahvemi",
+    "rect": [
+     590,
+     60,
+     360,
+     150
+    ],
+    "look": [
+     {
+      "say": "Police plná lahví. Půlka s nálepkami v jazyce hotelu: „Detox“, „Vitalita“, „Aura“. Zbytek jsou obyčejná piva, na která nikdo nesmí sáhnout."
+     }
+    ]
+   },
+   {
+    "id": "dvere",
+    "name": "Dveře ven",
+    "rect": [
+     4,
+     100,
+     86,
+     230
+    ],
+    "walk_to": [
+     100,
+     410
+    ],
+    "look": [
+     {
+      "say": "Dveře na návsi. Za nimi je dvůr farmy, který tváří v tvář pravdě dělá, že spí."
+     }
+    ],
+    "use": [
+     {
+      "goto": "dvorek",
+      "at": [
+       60,
+       440
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tabule",
+    "name": "Tabule s jídelníčkem",
+    "rect": [
+     226,
+     70,
+     178,
+     104
+    ],
+    "look": [
+     {
+      "say": "„Dnes vaříme: nic. Hotel. Koncept v přípravě. Pivo: jen pro hosty.“ Takhle vypadá konec jedné hospody."
+     }
+    ]
+   },
+   {
+    "id": "okno",
+    "name": "Okno",
+    "rect": [
+     450,
+     70,
+     100,
+     110
+    ],
+    "look": [
+     {
+      "say": "Okno na náves. Pár lidí, jedna kočka a hodně slunce. Hotel prý místo toho plánuje vodní masáže."
+     }
+    ]
+   },
+   {
+    "id": "kalous",
+    "name": "Dr. Kalous",
+    "rect": [
+     440,
+     290,
+     70,
+     150
+    ],
+    "walk_to": [
+     420,
+     440
+    ],
+    "look": [
+     {
+      "if": "kalous_tipsy",
+      "then": [
+       {
+        "say": "Dr. Kalous medituje. Oči zavřené, ruce na břiše, na tváři spokojenost člověka, který právě objevil místní produkt."
+       }
+      ],
+      "else": [
+       {
+        "say": "Pán v obleku s kravatou barvy moře a brýlemi. Stojí přímo, drží sklenici minerálky s citronem a tváří se, jako by už koupil celou ves."
+       }
+      ]
+     }
+    ],
+    "use": [
+     {
+      "if": "kalous_tipsy",
+      "then": [
+       {
+        "say": "Dýchej. Dýchej do břicha. Svět je koncept.",
+        "who": "Dr. Kalous"
+       }
+      ],
+      "else": [
+       {
+        "dialog": "kalous"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "stoly",
+    "name": "Stoly",
+    "rect": [
+     236,
+     340,
+     120,
+     70
+    ],
+    "look": [
+     {
+      "say": "Dřevěné stoly. Za jedním sedí všichni místní, kteří tu nebyli. Za druhým Dr. Kalous."
+     }
+    ]
+   },
+   {
+    "id": "hospodsky",
+    "name": "Hospodský",
+    "rect": [
+     716,
+     262,
+     90,
+     60
+    ],
+    "walk_to": [
+     760,
+     352
+    ],
+    "look": [
+     {
+      "say": "Hospodský. Dřív točil pivo, teď leje minerálku. Pohled má člověka, který ví, co se bude prodávat dál."
+     }
+    ],
+    "use": [
+     {
+      "dialog": "hospodsky"
+     }
+    ]
+   },
+   {
+    "id": "parohy",
+    "name": "Parohy",
+    "rect": [
+     30,
+     30,
+     60,
+     60
+    ],
+    "look": [
+     {
+      "say": "Jelení parohy. Z jelena zbyly jen ony a trochu smutku."
+     }
+    ]
+   },
+   {
+    "id": "pipa",
+    "name": "Pípa",
+    "rect": [
+     686,
+     240,
+     36,
+     52
+    ],
+    "look": [
+     {
+      "say": "Pípa. Z ní teče jediná věc, kterou hotel schválil. Voda s citronem."
+     }
+    ]
+   },
+   {
+    "id": "aktovka",
+    "name": "Aktovka",
+    "rect": [
+     498,
+     410,
+     36,
+     26
+    ],
+    "walk_to": [
+     540,
+     444
+    ],
+    "look": [
+     {
+      "say": "Kožená aktovka u jeho nohy. Zámek je z toho druhu, který se otvírá jen uvolněné ruce."
+     }
+    ],
+    "use": [
+     {
+      "if": "kalous_tipsy",
+      "then": [
+       {
+        "if": "smlouva_taken",
+        "then": [
+         {
+          "say": "V aktovce už jen vizitky a mátové bonbony. Ten, kdo tu žije, nežije jen z kontraktů."
+         }
+        ],
+        "else": [
+         {
+          "say": "Opatrně otevřu aktovku. Nahoře leží předběžná kupní smlouva. Podepsaná „Ludva“. Písmo je klikaté a, jak se zdá, psané kopytem."
+         },
+         {
+          "give": "smlouva"
+         },
+         {
+          "set": "smlouva_taken"
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "say": "Aktovka stojí u jeho nohy. Dr. Kalous má jednu ruku na ní, jako by držel kormidlo."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sypka": {
+  "name": "Sýpka",
+  "start": [
+   110,
+   440
+  ],
+  "walk": [
+   30,
+   345,
+   930,
+   462
+  ],
+  "bg_img": "sypka_bg",
+  "sprites": [
+   {
+    "frames": [
+     "bozena_0",
+     "bozena_1"
+    ],
+    "x": 360,
+    "y": 420,
+    "period": 1.3
+   },
+   {
+    "frames": [
+     "slepice_0",
+     "slepice_1"
+    ],
+    "x": 450,
+    "y": 440,
+    "period": 1.9
+   },
+   {
+    "frames": [
+     "slepice_1",
+     "slepice_0"
+    ],
+    "x": 290,
+    "y": 444,
+    "period": 2.3
+   },
+   {
+    "frames": [
+     "bedna_closed"
+    ],
+    "x": 640,
+    "y": 424,
+    "if": "!bedna_open"
+   },
+   {
+    "frames": [
+     "bedna_open"
+    ],
+    "x": 640,
+    "y": 424,
+    "if": "bedna_open"
+   }
+  ],
+  "hotspots": [
+   {
+    "id": "prihradky",
+    "name": "Přihrádky na obilí",
+    "rect": [
+     200,
+     170,
+     540,
+     160
+    ],
+    "look": [
+     {
+      "say": "Přihrádky na pšenici, ječmen a oves. Pšenice zbývá na dně. Zbytek se vozí v noci, v bednách s nápisem HOTEL."
+     }
+    ]
+   },
+   {
+    "id": "pytle",
+    "name": "Pytle se zrním",
+    "rect": [
+     20,
+     290,
+     200,
+     150
+    ],
+    "look": [
+     {
+      "say": "Pytle se zrním. Na každém je nápis „ZRNO“. Výbor má zřejmě rád pojmenování věcí, které se pojmenovávat nemusí."
+     }
+    ]
+   },
+   {
+    "id": "slepice",
+    "name": "Slepice",
+    "rect": [
+     260,
+     396,
+     220,
+     60
+    ],
+    "walk_to": [
+     380,
+     455
+    ],
+    "look": [
+     {
+      "say": "Slepice. Kdykoli se zeptám, co se stalo s vejci, ozve se sborové kokodání. Zřejmě mají víc názorů než kuřat."
+     }
+    ]
+   },
+   {
+    "id": "zebrik",
+    "name": "Žebřík na půdu",
+    "rect": [
+     452,
+     140,
+     56,
+     200
+    ],
+    "look": [
+     {
+      "say": "Žebřík na půdu. Půda je plná prachu a tajemství. Přesně takový prostor, kde se dá najít něco, co jsem nehledal."
+     }
+    ]
+   },
+   {
+    "id": "vaha",
+    "name": "Váha",
+    "rect": [
+     650,
+     290,
+     120,
+     80
+    ],
+    "look": [
+     {
+      "say": "Úřední váha. Na jedné misce kamínek, na druhé zrno. Kamínek je těžší, protože ho vyrobil výbor."
+     }
+    ]
+   },
+   {
+    "id": "ven",
+    "name": "Zpátky do stodoly",
+    "rect": [
+     0,
+     380,
+     60,
+     90
+    ],
+    "walk_to": [
+     30,
+     440
+    ],
+    "look": [
+     {
+      "say": "Vrata zpátky do stodoly. Dokud Zdeněk má volno, nikdo je nezavře."
+     }
+    ],
+    "use": [
+     {
+      "goto": "stodola",
+      "at": [
+       440,
+       372
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bedna",
+    "name": "Bedna s nápisem HOTEL",
+    "rect": [
+     600,
+     376,
+     82,
+     52
+    ],
+    "walk_to": [
+     640,
+     452
+    ],
+    "look": [
+     {
+      "if": "bedna_open",
+      "then": [
+       {
+        "say": "Otevřená bedna. Uvnitř tucet vajec s razítkem HOTEL."
+       }
+      ],
+      "else": [
+       {
+        "say": "Zabedněná bedna s nápisem HOTEL. Víko je přibité a z bedny to voní jako z kurníku."
+       }
+      ]
+     }
+    ],
+    "use": [
+     {
+      "if": "bedna_open",
+      "then": [
+       {
+        "if": "vejce_taken",
+        "then": [
+         {
+          "say": "Prázdná. Jen sláma a stopa po tom, co tu bylo."
+         }
+        ],
+        "else": [
+         {
+          "say": "Vyberu z bedny vejce s razítkem HOTEL."
+         },
+         {
+          "give": "vejce"
+         },
+         {
+          "set": "vejce_taken"
+         }
+        ]
+       }
+      ],
+      "else": [
+       {
+        "say": "Víko drží na hřebících. Potřebuju něco jako páku."
+       }
+      ]
+     }
+    ],
+    "use_item": {
+     "hrabe": [
+      {
+       "if": "bedna_open",
+       "then": [
+        {
+         "say": "Už je otevřená."
+        }
+       ],
+       "else": [
+        {
+         "say": "Zapáčím hráběmi víko. Hřebíky povolí, víko praskne a uvnitř je tucet vajec s razítkem HOTEL. Slepice se rozkokodákaly, jako by jim vrátili dětství."
+        },
+        {
+         "set": "bedna_open"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "bozena",
+    "name": "Slepice Božena",
+    "rect": [
+     330,
+     372,
+     60,
+     52
+    ],
+    "walk_to": [
+     320,
+     450
+    ],
+    "look": [
+     {
+      "say": "Slepice Božena. Bílá, přísná a se zjevným talentem pro předávání pomluv."
+     }
+    ],
+    "use": [
+     {
+      "dialog": "bozena"
+     }
+    ]
+   }
+  ]
+ }
+}

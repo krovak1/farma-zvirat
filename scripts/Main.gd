@@ -53,6 +53,8 @@ var bottom: Panel
 var voice_on := true
 var voice_player: AudioStreamPlayer
 var voice_btn: Button
+var look_btn: Button
+var look_mode := false   # dotykové ovládání: další klepnutí = prohlédnout (jako pravé tlačítko)
 var tts_voices: PackedStringArray = PackedStringArray()
 var voices_cfg: Dictionary = {}
 var _voice_warned := false
@@ -97,7 +99,7 @@ func _build_ui() -> void:
 
 	hover_label = Label.new()
 	hover_label.position = Vector2(12, 6)
-	hover_label.size = Vector2(700, 26)
+	hover_label.size = Vector2(540, 26)
 	hover_label.add_theme_color_override("font_color", Color("#f5e6c4"))
 	hover_label.add_theme_font_size_override("font_size", 16)
 	bottom.add_child(hover_label)
@@ -118,6 +120,13 @@ func _build_ui() -> void:
 	voice_btn.pressed.connect(_on_voice_toggle)
 	_style_button(voice_btn)
 	bottom.add_child(voice_btn)
+	look_btn = Button.new()
+	look_btn.text = "Prohlédnout"
+	look_btn.position = Vector2(W - 400, 4)
+	look_btn.pressed.connect(_on_look_toggle)
+	_style_button(look_btn)
+	look_btn.visible = OS.has_feature("android") or OS.has_feature("ios") or DisplayServer.is_touchscreen_available()
+	bottom.add_child(look_btn)
 	var save_b := Button.new()
 	save_b.text = "Uložit"
 	save_b.position = Vector2(W - 170, 4)
@@ -273,6 +282,10 @@ func _refresh_hover() -> void:
 func _on_item_pressed(id: String) -> void:
 	if busy or game_over:
 		return
+	if look_mode:
+		_look_off()
+		await run_actions([{"say": items[id]["desc"]}])
+		return
 	if selected_item == "":
 		selected_item = id
 	elif selected_item == id:
@@ -297,6 +310,16 @@ func _on_item_input(event: InputEvent, id: String) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 		await run_actions([{"say": items[id]["desc"]}])
+
+
+func _on_look_toggle() -> void:
+	look_mode = not look_mode
+	look_btn.text = "Prohlédnout: ANO" if look_mode else "Prohlédnout"
+
+
+func _look_off() -> void:
+	look_mode = false
+	look_btn.text = "Prohlédnout"
 
 
 func _on_voice_toggle() -> void:
@@ -357,7 +380,9 @@ func _on_stage_input(event: InputEvent) -> void:
 		_refresh_hover()
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			_on_click(event.position, false)
+			var look := look_mode
+			_look_off()
+			_on_click(event.position, look)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			_on_click(event.position, true)
 

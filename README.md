@@ -6,6 +6,7 @@
 ## Stažení
 Hotové balíčky jsou na stránce [Releases](https://github.com/krovak1/chalupa/releases/latest):
 - **Windows:** `chalupa_<verze>_setup.exe` (instalátor) nebo `chalupa_<verze>_windows_x64.zip` (stačí rozbalit a spustit `chalupa.exe`)
+- **Android:** `chalupa_<verze>_android.apk` (arm64, povol instalaci z neznámých zdrojů). Na dotykovém displeji je tlačítko „Prohlédnout“ – nahrazuje pravé tlačítko myši.
 - **Debian / Ubuntu:** `sudo apt install ./chalupa_<verze>_amd64.deb`
 - **Fedora / openSUSE:** `sudo dnf install ./chalupa-<verze>-1.x86_64.rpm`
 
@@ -63,3 +64,6 @@ Instalace: `sudo dnf install ./build/chalupa-1.0.0-1.x86_64.rpm` nebo `sudo apt 
 
 ## Licence
 Kód MIT. Vlastní assety dle volby autora.
+
+## Android – poznámky
+APK je podepsané veřejným klíčem `packaging/android/chalupa.keystore` (heslo `android`), aby šly aktualizace přes sebe. Pro Google Play si vytvoř vlastní klíč a podepiš release build.

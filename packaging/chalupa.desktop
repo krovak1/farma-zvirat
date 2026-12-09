@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Léto na chalupě
+GenericName=Point-and-click adventura
+Comment=Detektivní adventura na farmě Zlatý Klas
+Exec=chalupa
+Icon=chalupa
+Terminal=false
+Categories=Game;AdventureGame;
+Keywords=adventura;point-and-click;farma;

@@ -1,0 +1,1082 @@
+{
+ "septal": {
+  "npc": "Šeptal",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Pan inspektor! Výbor vás vítá. Smím upozornit, že na farmě je vše v naprostém pořádku. Doslova: nepořádku tu není ani za mák.",
+    "choices": [
+     {
+      "text": "Hledám farmáře Ludvu.",
+      "next": "ludva"
+     },
+     {
+      "text": "Chci vidět kancelář a účetnictví.",
+      "next": "kancelar",
+      "if": "item:prukaz"
+     },
+     {
+      "text": "Jen se rozhlížím.",
+      "next": "end"
+     }
+    ]
+   },
+   "ludva": {
+    "text": "Pan Ludva odjel na dovolenou. Nutnou. Zaslouženou. Pošle pohled. Určitě. Určitě pošle pohled.",
+    "choices": [
+     {
+      "text": "Zajímavé.",
+      "next": "start"
+     }
+    ]
+   },
+   "kancelar": {
+    "text": "Samozřejmě. Pět minut. Dotýkat se ničeho, co šustí, cinká, nebo vypadá důležitě, zakázáno. Dveře jsou támhle.",
+    "choices": [
+     {
+      "text": "Děkuji.",
+      "next": "end",
+      "do": [
+       {
+        "set": "office_ok"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "karla": {
+  "npc": "Karla",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Mé. Konečně někdo, kdo se ptá, místo aby odříkával.",
+    "choices": [
+     {
+      "text": "Co se stalo s farmářem?",
+      "next": "n1"
+     },
+     {
+      "text": "Co je to s těmi hesly ve stodole?",
+      "next": "n2"
+     },
+     {
+      "text": "Díky.",
+      "next": "end"
+     }
+    ]
+   },
+   "n1": {
+    "text": "Ludva byl hodný. Chodil s námi na pastvu a mluvil k nám, i když jsme odpovídaly jen mé. Pak přišel Bonifác s papírem a výborem. Od té doby se o Ludvovi nemluví. A hesla se mění.",
+    "choices": [
+     {
+      "text": "Hesla se mění?",
+      "next": "n2"
+     },
+     {
+      "text": "Díky, Karlo.",
+      "next": "end"
+     }
+    ]
+   },
+   "n2": {
+    "text": "Ludva psal hesla dehtem, ať vydrží. Prasata je přes noc přemalovala mléčnou barvou. Dehet nesmyješ, ale mléko ano. Mokrý hadr a pár tahů.",
+    "choices": [
+     {
+      "text": "To je užitečné.",
+      "next": "end",
+      "do": [
+       {
+        "set": "karla_hint"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "zdenek": {
+  "npc": "Zdeněk",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Hm? Jo. Pracuju. Nezastavuj mě, prosím, nebo mi odečtou body.",
+    "choices": [
+     {
+      "text": "Kde je farmář Ludva?",
+      "next": "ludva"
+     },
+     {
+      "text": "Proč tak dřeš?",
+      "next": "dres"
+     },
+     {
+      "text": "Nashle.",
+      "next": "end"
+     }
+    ]
+   },
+   "ludva": {
+    "text": "Naposled ho vedli do domu na schůzi výboru. Od té doby ho nikdo neviděl. V kanceláři se pořád svítí. A v noci pod podlahou něco buší, tak tiše, že to slyší jen koně.",
+    "choices": [
+     {
+      "text": "Díky, Zdeňku.",
+      "next": "start"
+     }
+    ]
+   },
+   "dres": {
+    "text": "Bonifác říká, že práce je radost. Radost je povinná. Kdo nemá radost, dostane víc práce, aby ji měl.",
+    "choices": [
+     {
+      "text": "To zní jako logická past.",
+      "next": "start"
+     }
+    ]
+   }
+  }
+ },
+ "ludva": {
+  "npc": "Ludva",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Venco! Tak ses dostal pod koberec. Vždycky jsem věděl, že máš nos na správné chyby.",
+    "choices": [
+     {
+      "text": "Co se tu stalo?",
+      "next": "stalo"
+     },
+     {
+      "text": "Pojďte ven, odvedu vás.",
+      "next": "ven"
+     },
+     {
+      "text": "Jak mám pomoct zvířatům?",
+      "next": "zvirata"
+     },
+     {
+      "text": "Vydržte, vrátím se.",
+      "next": "end"
+     }
+    ]
+   },
+   "stalo": {
+    "text": "Bonifác prodává farmu. Nějaký wellness resort, říkají mu Zlatý Klas Spa. Potřebují souhlas farmáře. Já neřekl ne, já řekl ještě ne. Šeptal mezitím podepisuje za mě. V sobotu bude valná hromada, kde zvířata odhlasují, že souhlasí. Hlasovat se bude chrochtáním.",
+    "choices": [
+     {
+      "text": "To je pěkný zmatek.",
+      "next": "start"
+     }
+    ]
+   },
+   "ven": {
+    "text": "Zámek neotevřeš a kdybych zmizel, Bonifác zničí všechno, co má proti sobě. Počkám tu do soboty. Ale vem si tohle: výpis z katastru. Dokazuje, že farma je moje, ne výboru. Mám ho v botě od zimy.",
+    "choices": [
+     {
+      "text": "Beru ho. Jdu hledat další důkazy.",
+      "next": "start",
+      "if": "!ludva_vypis",
+      "do": [
+       {
+        "give": "vypis"
+       },
+       {
+        "set": "ludva_vypis"
+       }
+      ]
+     },
+     {
+      "text": "Počkejte tu.",
+      "next": "end"
+     }
+    ]
+   },
+   "zvirata": {
+    "text": "Ovce opakují poslední, co slyší. Zatím slyší výbor. Pravou účetní knihu má Bonifác ukrytou ve slámě v chlévě, ovce na ní leží, protože je jim teplo. Hotelový agent dr. Kalous sedí od rána v hospodě a svou aktovku nepustí z očí. Slepice v sýpce vědí, kam mizí vejce. A Zdeněk? Ten dře tak, že si ani neuvědomil, že může odmítnout.",
+    "choices": [
+     {
+      "text": "Díky, Ludvo.",
+      "next": "start"
+     }
+    ]
+   }
+  }
+ },
+ "ovce": {
+  "npc": "Ovce",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Výbor dobrý! Výbor dobrý! Mééé!",
+    "choices": [
+     {
+      "text": "Dobrý den, ovce.",
+      "next": "den"
+     },
+     {
+      "text": "Hlasování je tajné!",
+      "next": "n1",
+      "if": "!ovce_started",
+      "do": [
+       {
+        "set": "ovce_started"
+       },
+       {
+        "set": "ovce_1"
+       }
+      ]
+     },
+     {
+      "text": "Každý hlas se počítá!",
+      "next": "n2",
+      "if": "ovce_1",
+      "do": [
+       {
+        "unset": "ovce_1"
+       },
+       {
+        "set": "ovce_2"
+       }
+      ]
+     },
+     {
+      "text": "Farmář má právo mluvit!",
+      "next": "n3",
+      "if": "ovce_2",
+      "do": [
+       {
+        "unset": "ovce_2"
+       },
+       {
+        "set": "ovce_ready"
+       }
+      ]
+     },
+     {
+      "text": "Nashle.",
+      "next": "end"
+     }
+    ]
+   },
+   "den": {
+    "text": "Dobrý den, ovce! Dobrý den, ovce! Mééé!",
+    "choices": [
+     {
+      "text": "To je krásný začátek.",
+      "next": "start"
+     }
+    ]
+   },
+   "n1": {
+    "text": "Hlasování je tajné! Hlasování je tajné! Méé... tajné? Tajné!",
+    "choices": [
+     {
+      "text": "Přesně tak.",
+      "next": "start"
+     }
+    ]
+   },
+   "n2": {
+    "text": "Každý hlas se počítá! Každý hlas se počítá! Mééé, počítá se každé jedno kopyto!",
+    "choices": [
+     {
+      "text": "Výborně.",
+      "next": "start"
+     }
+    ]
+   },
+   "n3": {
+    "text": "Farmář má právo mluvit! Farmář má právo mluvit! Do stodoly! Všechny do stodoly, ať to slyší i výbor!",
+    "choices": [
+     {
+      "text": "Tak se do toho dejte.",
+      "next": "end",
+      "do": [
+       {
+        "say": "Ovce vstaly ze slámy a s hlasitým „Farmář má právo mluvit!“ se vydaly ke dveřím. Poprvé od jara se na farmě někdo na něco ptá.",
+        "who": ""
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "bonifac": {
+  "npc": "Bonifác",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Inspektor Venda. Čekal jsem vás dřív. Máte pověstně dobrý čich na papíry. Škoda, že jste ho nepoužil na jejich vůni.",
+    "choices": [
+     {
+      "text": "Mám výpis z katastru. Farma je Ludvova.",
+      "next": "vypis"
+     },
+     {
+      "text": "Mám pravou účetní knihu.",
+      "next": "kniha"
+     },
+     {
+      "text": "Ovce už mají vlastní názor.",
+      "next": "ovce"
+     },
+     {
+      "text": "Chci vidět Ludvu.",
+      "next": "ludva"
+     },
+     {
+      "text": "To je všechno. Uvidíme se v sobotu.",
+      "next": "konec"
+     }
+    ]
+   },
+   "vypis": {
+    "text": "Papír. Papír se dá přepsat, podepsat, spálit. Já mám podpisy celé farmy. Šeptal je přesný.",
+    "choices": [
+     {
+      "text": "Podpisy za zvířata, která neumí psát.",
+      "next": "start"
+     }
+    ]
+   },
+   "kniha": {
+    "text": "Ach, kniha. Moje malá chyba v černé vazbě. Ať je to jak chce, zvířata číst neumějí.",
+    "choices": [
+     {
+      "text": "Já jim ji přečtu.",
+      "next": "start"
+     }
+    ]
+   },
+   "ovce": {
+    "text": "Ovce? Ovce opakují, co jim řeknu. To je jejich nejkrásnější vlastnost.",
+    "choices": [
+     {
+      "text": "Tentokrát opakovaly něco jiného.",
+      "next": "start"
+     }
+    ]
+   },
+   "ludva": {
+    "text": "Pan Ludva si užívá dovolenou. V chladu. S pořádným zámkem, jak to má být.",
+    "choices": [
+     {
+      "text": "Vím, kde je.",
+      "next": "start"
+     }
+    ]
+   },
+   "konec": {
+    "text": "Valná hromada je v sobotu v poledne ve stodole. Přijďte, inspektore. Přineste všechno. Uvidíme, co řeknou zvířata. A kolik jich vás podpoří, až zjistí, kdo jim bude dávat žrát."
+   }
+  }
+ },
+ "snem": {
+  "npc": "Bonifác",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Vážená zvířata, hlasujeme o budoucnosti farmy. Kdo je pro prodej, ať zachrochtá, zamečí nebo zařehtá. Kdo je proti, ať mlčí. Inspektor Venda prý chce ještě něco dodat.",
+    "choices": [
+     {
+      "text": "Hlasování je zmanipulované. Mám důkazy.",
+      "next": "d1"
+     },
+     {
+      "text": "Navrhuji kompromis.",
+      "next": "dohoda"
+     },
+     {
+      "text": "Všechno je v pořádku. Podepíšu protokol.",
+      "next": "kariera"
+     },
+     {
+      "text": "Mlýn se přestane stavět. Zvířata nebudou dřít pro hotel.",
+      "next": "mlyn",
+      "if": "jizd_taken"
+     }
+    ]
+   },
+   "d1": {
+    "text": "Důkazy? Ukažte je, inspektore. Rád se zasměju.",
+    "choices": [
+     {
+      "text": "Výpis z katastru: farma patří Ludvovi, ne výboru.",
+      "next": "d2",
+      "do": [
+       {
+        "say": "Takže jsme dřeli pro cizí?",
+        "who": "Zdeněk"
+       },
+       {
+        "say": "Zdeňku, klid. Ty jsi příliš unavený na takové otázky.",
+        "who": "Bonifác"
+       }
+      ]
+     },
+     {
+      "text": "Radši to nechám být.",
+      "next": "start"
+     }
+    ]
+   },
+   "d2": {
+    "text": "Papír je papír. A co dál?",
+    "choices": [
+     {
+      "text": "Pravá účetní kniha: mléko a jablka jedou do hotelu, zvířata nespotřebovala nic.",
+      "next": "d2b",
+      "do": [
+       {
+        "say": "Mé. Já to věděla.",
+        "who": "Karla"
+       },
+       {
+        "say": "To je... interní dokument.",
+        "who": "Šeptal"
+       }
+      ]
+     },
+     {
+      "text": "Radši to nechám být.",
+      "next": "start"
+     }
+    ]
+   },
+   "d3": {
+    "text": "Dobrá. A co chcete, aby zvířata udělala? Odhlasovala vás?",
+    "choices": [
+     {
+      "text": "Ať hlasují tajně a ať každý hlas platí.",
+      "next": "end",
+      "do": [
+       {
+        "say": "Hlasování je tajné! Každý hlas se počítá! Farmář má právo mluvit!",
+        "who": "Ovce"
+       },
+       {
+        "say": "Ticho! Ovce, vy opakujete, co vám řeknu!",
+        "who": "Bonifác"
+       },
+       {
+        "say": "Ne. Tentokrát jsem se rozhodl sám. A říkám ne.",
+        "who": "Zdeněk"
+       },
+       {
+        "end": "KONEC – Pravda. Zvířata mlčela, pak ovce zamečely: „Hlasování je tajné!“ a ostatní se přidala. Bonifác byl poprvé v životě bez publika, Šeptal bez podložky. Ludva byl vysvobozen ze sklepa a farma zůstala farmou. Výbor se přejmenoval na kroužek zahrádkářů. Venda napsal do hlášení: „V pořádku. Tentokrát doopravdy.“",
+        "ending": "pravda"
+       }
+      ]
+     },
+     {
+      "text": "Radši to nechám být.",
+      "next": "start"
+     }
+    ]
+   },
+   "dohoda": {
+    "text": "Kompromis? Zajímavé slovo. Rozveďte.",
+    "choices": [
+     {
+      "text": "Farma zůstane farmou. Volby budou tajné a každý rok. Resort vznikne, ale bude patřit zvířatům.",
+      "next": "end",
+      "do": [
+       {
+        "say": "Hmm. To zní jako návrh, který jsem nenapsal. A přesto se mi líbí.",
+        "who": "Bonifác"
+       },
+       {
+        "end": "KONEC – Dohoda. Bonifác zůstal, ale pod dohledem. Volby se konají každý rok a hlasuje se tajně. Wellness resort vznikl, jmenuje se Zlatý Klas a patří zvířatům. Každé ráno tam ovce zdraví hosty: „Dobrý den, hosté!“ A Venda se vrací domů s pocitem, že všechno dopadlo skoro dobře. Což je u vlády zvířat maximum.",
+        "ending": "dohoda"
+       }
+      ]
+     },
+     {
+      "text": "Radši ne.",
+      "next": "start"
+     }
+    ]
+   },
+   "kariera": {
+    "text": "Konečně rozumný člověk. Šeptale, protokol!",
+    "choices": [
+     {
+      "text": "Podepíšu: všechno je v pořádku.",
+      "next": "end",
+      "do": [
+       {
+        "say": "Výborně. Pět minut a je to hotové.",
+        "who": "Šeptal"
+       },
+       {
+        "end": "KONEC – Kariéra. Venda podepsal protokol: vše v pořádku. Farma byla prodána, zvířata dostala příspěvek na dovolenou, kterou nikdy nevyčerpala. Venda byl povýšen. Ludva dál čeká ve sklepě, ale chodí k němu pravidelně technik, aby zkontroloval, že je v pořádku. Hlášení je dokonalé.",
+        "ending": "kariera"
+       }
+      ]
+     },
+     {
+      "text": "Radši ne.",
+      "next": "start"
+     }
+    ]
+   },
+   "d2b": {
+    "text": "Dobrá, dobrá. A ještě něco, inspektore?",
+    "choices": [
+     {
+      "text": "Předběžná smlouva s hotelem. Podpis Ludvy napsalo prase.",
+      "next": "d2c",
+      "do": [
+       {
+        "say": "To je... padělek! Hrubý, zlý... krásný padělek!",
+        "who": "Šeptal"
+       }
+      ]
+     },
+     {
+      "text": "Radši to nechám být.",
+      "next": "start"
+     }
+    ]
+   },
+   "d2c": {
+    "text": "Hrozné pomluvy! Žádné prase tu nepodepisuje!",
+    "choices": [
+     {
+      "text": "Božena z kurníku má co říct o vejcích.",
+      "next": "d2d",
+      "do": [
+       {
+        "say": "Kokodák! Šeptal nosil naše vejce do bedny HOTEL! Každé ráno!",
+        "who": "Božena"
+       },
+       {
+        "say": "Pomluva! Slepice nemají právní subjektivitu!",
+        "who": "Šeptal"
+       }
+      ]
+     },
+     {
+      "text": "Radši to nechám být.",
+      "next": "start"
+     }
+    ]
+   },
+   "d2d": {
+    "text": "Smlouvy, účty… to by každý uměl. A co původní zákony farmy? Ta zvířata je určitě dobře znají.",
+    "choices": [
+     {
+      "text": "Sedm přikázání z Ludvova sudu. Originál, bez přepisů.",
+      "next": "d2e",
+      "do": [
+       {
+        "say": "Pročpak by někdo přepisoval přikázání?",
+        "who": "Ovce"
+       },
+       {
+        "say": "Ti, kdo jsou rovnější, mladý muži. Ti.",
+        "who": "Zdeněk"
+       },
+       {
+        "say": "To je… historický dokument. Neplatný.",
+        "who": "Šeptal"
+       }
+      ]
+     },
+     {
+      "text": "Radši to nechám být.",
+      "next": "start"
+     }
+    ]
+   },
+   "d2e": {
+    "text": "Dobrá. A kdo vám řekl, že mlýn není pro zvířata?",
+    "choices": [
+     {
+      "text": "Kniha jízd: každou středu mlýn → hotel. Zvířata mlela, hotel hodoval.",
+      "next": "d3",
+      "do": [
+       {
+        "say": "Celá léta jsme tam makali! Dvanáct hodin denně!",
+        "who": "Karla"
+       },
+       {
+        "say": "Jestli to takhle bylo, tak jsme jedli prach a hostům se říkalo „vzácný host“.",
+        "who": "Zdeněk"
+       },
+       {
+        "say": "Mlýn byl vždycky… ehm… plánovaný.",
+        "who": "Bonifác"
+       }
+      ]
+     },
+     {
+      "text": "Radši to nechám být.",
+      "next": "start"
+     }
+    ]
+   },
+   "mlyn": {
+    "text": "Přestat stavět mlýn? Po třech letech? To je sabotáž pokroku!",
+    "choices": [
+     {
+      "text": "Je to Kniha jízd. Mlýn mlel pro hotel, ne pro vás. Ať už se nestaví.",
+      "next": "end",
+      "do": [
+       {
+        "say": "Mlýn stavěla naše záda. Dost.",
+        "who": "Karla"
+       },
+       {
+        "say": "Tak dobře. Tentokrát se rozhodneme my.",
+        "who": "Zdeněk"
+       },
+       {
+        "say": "Ale… plán… čísla…",
+        "who": "Bonifác"
+       },
+       {
+        "end": "KONEC – Mlýn stojí. Zvířata zastavila stavbu a poprvé po třech letech si vydechla. Hotel dostal účet, Bonifác brigádu a Venda do hlášení poznámku, že na farmě je opravdu všechno v pořádku. Skoro.",
+        "ending": "mlyn"
+       }
+      ]
+     },
+     {
+      "text": "Radši to nechám být.",
+      "next": "start"
+     }
+    ]
+   }
+  }
+ },
+ "vrana": {
+  "npc": "Vrána",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Kra. Inspektor. Dostal jsi můj dopis. Chceš radu, nebo jenom něco lesklého?",
+    "choices": [
+     {
+      "text": "Co mám teď dělat?",
+      "next": "end",
+      "do": [
+       {
+        "if": "!hesla_odhalena",
+        "then": [
+         {
+          "say": "Kra. Začni stodolou. Hesla na zdi nejsou, co bývala. Potřebuješ vodu a hadr.",
+          "who": "Vrána"
+         }
+        ],
+        "else": [
+         {
+          "if": "!ludva_vypis",
+          "then": [
+           {
+            "say": "Kra. Ludva je ve sklepě pod kobercem v kanceláři výboru. Poklop už znáš. Má pro tebe papír.",
+            "who": "Vrána"
+           }
+          ],
+          "else": [
+           {
+            "if": "!ovce_ready",
+            "then": [
+             {
+              "say": "Kra. Ovce v chlévě opakují poslední větu, co slyší. Nauč je tři správné.",
+              "who": "Vrána"
+             }
+            ],
+            "else": [
+             {
+              "if": "!kniha_taken",
+              "then": [
+               {
+                "say": "Kra. Tam, kde ležely ovce, je pod slámou něco tvrdého.",
+                "who": "Vrána"
+               }
+              ],
+              "else": [
+               {
+                "if": "!smlouva_taken",
+                "then": [
+                 {
+                  "say": "Kra. Ve vsi, v hospodě, sedí pán z hotelu s aktovkou. Sám od sebe ji neotevře. Uvolní se u regionálního elixíru. Ludva má takový v sudu ve sklepě.",
+                  "who": "Vrána"
+                 }
+                ],
+                "else": [
+                 {
+                  "if": "!zdenek_ally",
+                  "then": [
+                   {
+                    "say": "Kra. Zdeněk potřebuje úřední papír o volnu. V kanceláři je za portrétem malý klíček a ve skříni formulář s razítkem.",
+                    "who": "Vrána"
+                   }
+                  ],
+                  "else": [
+                   {
+                    "if": "!svedectvi",
+                    "then": [
+                     {
+                      "say": "Kra. Sýpka je za vraty stodoly. Vrata otevře Zdeněk, jakmile ho nic netíží. Slepice Božena chce své vejce zpátky.",
+                      "who": "Vrána"
+                     }
+                    ],
+                    "else": [
+                     {
+                      "if": "!olejnicka_taken",
+                      "then": [
+                       {
+                        "say": "Kra. Máš všechno ze stodoly, ale papír z farmy nestačí. Za humny, na rozcestí, stojí strašák. Ten něco drží.",
+                        "who": "Vrána"
+                       }
+                      ],
+                      "else": [
+                       {
+                        "if": "!hrob_dug",
+                        "then": [
+                         {
+                          "say": "Kra. Olej a lopata. V kapličce je kůlna, a hřbitůvek v ní ukrývá víc než kosti. Ludva ve skutečnosti neleží tam, kde je napsáno, ale něco tam leží.",
+                          "who": "Vrána"
+                         }
+                        ],
+                        "else": [
+                         {
+                          "if": "!zavet_taken",
+                          "then": [
+                           {
+                            "say": "Kra. Klíč „Všechno“. Zkus sklípek. Tam je Ludvův sud. A Cyril rád píše lístky.",
+                            "who": "Vrána"
+                           }
+                          ],
+                          "else": [
+                           {
+                            "if": "!jizd_taken",
+                            "then": [
+                             {
+                              "say": "Kra. Mlýn. Postavili ho zvířata a bere z něj hotel. Dole pod kamenem je kniha.",
+                              "who": "Vrána"
+                             }
+                            ],
+                            "else": [
+                             {
+                              "say": "Kra. Máš všechno. Vrať se na dvůr. Bonifác už čeká.",
+                              "who": "Vrána"
+                             }
+                            ]
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "text": "Kdo vlastně jsi?",
+      "next": "kdo"
+     },
+     {
+      "text": "Díky, Vrano.",
+      "next": "end"
+     }
+    ]
+   },
+   "kdo": {
+    "text": "Kra. Já všechno vidím a nic nerozhoduju. Ideální zaměstnání. Nikdo mě nezvolil a nikdo mě nemůže odvolat.",
+    "choices": [
+     {
+      "text": "To zní spokojeně.",
+      "next": "start"
+     }
+    ]
+   }
+  }
+ },
+ "kalous": {
+  "npc": "Dr. Kalous",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Dobrý den. Dr. Kalous, Zlatý Klas Spa a Wellness. Pijete? Já ne. Jen minerálku s citronem. Lifestyle.",
+    "choices": [
+     {
+      "text": "Co hotel dělá na farmě?",
+      "next": "hotel"
+     },
+     {
+      "text": "Vidím, že máte aktovku.",
+      "next": "aktovka"
+     },
+     {
+      "text": "Nabídnu vám něco regionálního.",
+      "next": "end",
+      "if": "item:slivovice",
+      "do": [
+       {
+        "take_away": "slivovice"
+       },
+       {
+        "set": "kalous_tipsy"
+       },
+       {
+        "say": "Dr. Kalous si lokl. Pak ještě. Pak zavřel oči a začal uvolněně dýchat do břicha. Aktovka zůstala u jeho nohy nehlídaná.",
+        "who": ""
+       }
+      ]
+     },
+     {
+      "text": "Nashle.",
+      "next": "end"
+     }
+    ]
+   },
+   "hotel": {
+    "text": "Budujeme koncept. Zvířata, příroda, reflexní terapie, mindfulness pro manažery. Jen musíme vyřešit drobnost s vlastnictvím a s hlasováním zvířat. Dvě tečky, ale tečky jsou pro právníky.",
+    "choices": [
+     {
+      "text": "To je pěkný zmatek.",
+      "next": "start"
+     }
+    ]
+   },
+   "aktovka": {
+    "text": "Smlouvy se nesdílejí. NDA. Zvlášť s inspektory. A zvlášť s inspektory, kteří se na aktovku dívají.",
+    "choices": [
+     {
+      "text": "Jen pozoruju.",
+      "next": "start"
+     }
+    ]
+   }
+  }
+ },
+ "hospodsky": {
+  "npc": "Hospodský",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Dobrý den. Hospoda je otevřena jen pro hosty investora. Vy jste host? Hm. Můžete stát.",
+    "choices": [
+     {
+      "text": "Co pije ten pán?",
+      "next": "pan"
+     },
+     {
+      "text": "Nemáte něco k pití?",
+      "next": "pit"
+     },
+     {
+      "text": "Jak se tu teď žije?",
+      "next": "zivot"
+     },
+     {
+      "text": "Nashle.",
+      "next": "end"
+     }
+    ]
+   },
+   "pan": {
+    "text": "Minerálku s citronem. Čtvrtou. Je to těžký případ. Takový, co se nikdy nezačne smát.",
+    "choices": [
+     {
+      "text": "Aha.",
+      "next": "start"
+     }
+    ]
+   },
+   "pit": {
+    "text": "Pivo se nalévá jen hostům. Ludva míval vlastní, domácí. To bych klidně nabídl každému, ale hotel tvrdí, že alkohol snižuje vibrace.",
+    "choices": [
+     {
+      "text": "Zajímavé.",
+      "next": "start"
+     }
+    ]
+   },
+   "zivot": {
+    "text": "Dřív tu bylo plno. Teď je tu pán, tabule a já, co leje vodu. Až se farma prodá, prodá se i hospoda. Říkají tomu synergie.",
+    "choices": [
+     {
+      "text": "To zní smutně.",
+      "next": "start"
+     }
+    ]
+   }
+  }
+ },
+ "bozena": {
+  "npc": "Božena",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Kokodák! Kdo je? Inspektor? To znamená papíry! Papíry jsou špatné, vejce jsou dobrá!",
+    "choices": [
+     {
+      "text": "Co se děje s vejci?",
+      "next": "vejce"
+     },
+     {
+      "text": "Svědčila byste na valné hromadě?",
+      "next": "svedci"
+     },
+     {
+      "text": "Mám vaše vejce.",
+      "next": "vraceni",
+      "if": "item:vejce",
+      "do": [
+       {
+        "take_away": "vejce"
+       },
+       {
+        "set": "svedectvi"
+       }
+      ]
+     },
+     {
+      "text": "Nashle.",
+      "next": "end"
+     }
+    ]
+   },
+   "vejce": {
+    "text": "Šeptal je nosí do bedny s cedulkou HOTEL. Každé ráno! My snášíme a oni počítají. Poslední týden mi zbyl jen zvuk. Kokodák.",
+    "choices": [
+     {
+      "text": "To je nepříjemné.",
+      "next": "start"
+     }
+    ]
+   },
+   "svedci": {
+    "text": "Svědčila bych! Jenže bez vajec nikdo neposlouchá slepici. Bez důkazu jsem jen kvokání s názorem.",
+    "choices": [
+     {
+      "text": "Zkusím je najít.",
+      "next": "start"
+     }
+    ]
+   },
+   "vraceni": {
+    "text": "Moje děti! Všechny! Kokodák! Řeknu na hromadě každému, co Šeptal nosil a komu. Až to řeknu, nebudou tam mít co říct ani ovce.",
+    "choices": [
+     {
+      "text": "Děkuji, Boženo.",
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ "cyril": {
+  "npc": "Cyril",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "Hmm? Kdo tam? Aha, úředník. Já jsem Cyril. Zvoním, kopu, spím. V tomhle pořadí, když je ráno.",
+    "choices": [
+     {
+      "text": "Znal jste Ludvu?",
+      "next": "ludva"
+     },
+     {
+      "text": "Co je to za hrob?",
+      "next": "hrob"
+     },
+     {
+      "text": "Kdo postavil ten mlýn?",
+      "next": "mlyn"
+     },
+     {
+      "text": "Nerušil jsem. Dobrou.",
+      "next": "end"
+     }
+    ]
+   },
+   "ludva": {
+    "text": "Ludva? Šak ten je na dovolené. Aspoň to říkají. Já jsem ho naposled viděl, jak mi dával lístek a klíč. A klíč jsem mu zahrabal. Za odměnu jsem dostal slivovici. Slivovici jsem vypil. Kdo dělá nezákonnosti, ať dělá pořádně.",
+    "choices": [
+     {
+      "text": "Co s tím klíčem?",
+      "next": "klic"
+     },
+     {
+      "text": "Dobře. Díky.",
+      "next": "start"
+     }
+    ]
+   },
+   "klic": {
+    "text": "Hrob je prázdný, mladej. Bez těla. Ale co jsem tam dal, tak tam leží. Kopej rýčem. A hlavně neříkej nikomu, že jsem to řek. Já jsem spal.",
+    "choices": [
+     {
+      "text": "Rozumím.",
+      "next": "start"
+     }
+    ]
+   },
+   "hrob": {
+    "text": "Normální hrob. Údajný. Ludva ho koupil dopředu. Prý aby nemusel trávit zbytek života tím, že bude muset někam patřit.",
+    "choices": [
+     {
+      "text": "A vy ho nevykopáváte?",
+      "next": "hrob2"
+     },
+     {
+      "text": "Dobře.",
+      "next": "start"
+     }
+    ]
+   },
+   "hrob2": {
+    "text": "Já jsem hrobník, ne vykopávač. Vykopávky dělají archeologové a ti nemají klíč. Já ano. Ale dvakrát nezvoním.",
+    "choices": [
+     {
+      "text": "Aha.",
+      "next": "start"
+     }
+    ]
+   },
+   "mlyn": {
+    "text": "Mlýn stavěla zvířata. Dřela třikrát víc než farmářka. A když jsme chtěli mouku, přijel kamion a vzal ji do hotelu. Chleba jsme dostali jednou. Z mouky, co spadla. Tak se to ve vsi říká: kdo mele, ten nejí.",
+    "choices": [
+     {
+      "text": "Dole prý je skrýš.",
+      "next": "mlyn2"
+     },
+     {
+      "text": "Zajímavé.",
+      "next": "start"
+     }
+    ]
+   },
+   "mlyn2": {
+    "text": "To bys měl vědět, že pod kamenem ve mlýně je dutina. Jestli se tam podíváš, dozvíš se, kam šly všechny ty dny dřiny. Chce to jen rýč a zasekanou páku rozmazat. Nikdo nemá rád věci, které se zasekávají.",
+    "choices": [
+     {
+      "text": "Díky, Cyrile.",
+      "next": "start"
+     }
+    ]
+   }
+  }
+ }
+}

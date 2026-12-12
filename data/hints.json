@@ -1,0 +1,90 @@
+[
+  {
+    "if": "!hesla_odhalena",
+    "text": "Nápověda: Začni stodolou. Hesla na zdi nejsou, co bývala. Potřebuješ vodu a hadr."
+  },
+  {
+    "if": "!ludva_vypis",
+    "text": "Nápověda: Ludva sedí ve sklepě pod kobercem v kanceláři výboru. Má pro tebe papír."
+  },
+  {
+    "if": "!ovce_ready",
+    "text": "Nápověda: Ovce v chlévě opakují poslední větu, co slyší. Nauč je tři správné."
+  },
+  {
+    "if": "!kniha_taken",
+    "text": "Nápověda: Tam, kde ležely ovce, je pod slámou něco tvrdého."
+  },
+  {
+    "if": "!smlouva_taken",
+    "text": "Nápověda: Pán z hotelu v hospodě otevře aktovku, až ho něco uvolní. Ludva má v sudu regionální elixír."
+  },
+  {
+    "if": "!zdenek_ally",
+    "text": "Nápověda: Zdeněk potřebuje úřední papír o volnu. V kanceláři hledej za portrétem a ve skříni."
+  },
+  {
+    "if": "!svedectvi",
+    "text": "Nápověda: Sýpka je za vraty stodoly. Slepice Božena chce své vejce zpátky."
+  },
+  {
+    "if": "!olejnicka_taken",
+    "text": "Nápověda: Za humny na rozcestí stojí strašák. Ten něco drží v kapse."
+  },
+  {
+    "if": "!kulna_open",
+    "text": "Nápověda: Kůlna u kapličky vrže. Hodilo by se něco na vrzání."
+  },
+  {
+    "if": "!ryc_taken",
+    "text": "Nápověda: V otevřené kůlně stojí rýč."
+  },
+  {
+    "if": "!hrob_dug",
+    "text": "Nápověda: Ludvův hrob je jen shora čerstvý. Vykopej ho rýčem."
+  },
+  {
+    "if": "!poznamka_taken",
+    "text": "Nápověda: Pod věčným světlem v kapličce je lístek."
+  },
+  {
+    "if": "!zavet_taken",
+    "text": "Nápověda: Klíč otevře sklípek. Ludvův sud má falešné dno, lístek radí, jak na něj."
+  },
+  {
+    "if": "!jizd_taken",
+    "text": "Nápověda: Mlýn: nejdřív namaž brzdu olejničkou, pak rýčem odsuň kámen na podlaze."
+  },
+  {
+    "if": "!vesak_done",
+    "text": "Nápověda: Šeptalova buřinka na věšáku v kanceláři visí příliš vysoko. Potřebuješ něco s dlouhým držadlem, třeba hrábě."
+  },
+  {
+    "if": "!ludva_free",
+    "text": "Nápověda: Klíč od Ludvovy klece je v podšívce Šeptalovy buřinky. Odemkni klec ve sklepě."
+  },
+  {
+    "if": "!vzduchovka_tip",
+    "text": "Nápověda: Zdeněk ví, kam Ludva schoval vzduchovku na vrány."
+  },
+  {
+    "if": "!seno_found",
+    "text": "Nápověda: Vzduchovka je zastrčená v seně u vrat stodoly. Seno se prohrabe vidlemi."
+  },
+  {
+    "if": "!kulicky_taken",
+    "text": "Nápověda: Do vzduchovky potřebuješ kuličky. Ve mlýně se uvolní z ložiska, až namažeš brzdu."
+  },
+  {
+    "if": "!item:vzduchovka_nabita",
+    "text": "Nápověda: Vzduchovku a kuličky spoj v inventáři: klikni na jednu a pak na druhou."
+  },
+  {
+    "if": "!finale_done",
+    "text": "Nápověda: Máš všechno, včetně nabité vzduchovky a volného Ludvy. Vrať se na dvůr, Bonifác už čeká."
+  },
+  {
+    "if": "",
+    "text": "Nápověda: Zkus ještě jednou prohlédnout, s kým jsi nemluvil."
+  }
+]

@@ -1,0 +1,5 @@
+build/
+.godot/
+*.import
+tools/dabing/model/
+art_raw/

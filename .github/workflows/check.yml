@@ -1,0 +1,15 @@
+name: Kontrola
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install gdtoolkit
+      - name: Syntaxe GDScriptu
+        run: gdparse scripts/*.gd
+      - name: Kontrola dat (odkazy mezi místnostmi, předměty, dialogy, ikony)
+        run: python3 tools/check_data.py
+        run: python3 tools/simulate.py

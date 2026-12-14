@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Farma zvířat
+GenericName=Point-and-click adventura
+Comment=Detektivní adventura na farmě Zlatý Klas
+Exec=farma-zvirat
+Icon=farma-zvirat
+Terminal=false
+Categories=Game;AdventureGame;
+Keywords=adventura;point-and-click;farma;

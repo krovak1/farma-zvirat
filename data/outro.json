@@ -1,0 +1,93 @@
+{
+  "intro": {
+    "title": "ČERVENEC",
+    "pages": [
+      "Okresní veterinární správa.\nPondělí, půl osmé ráno, kafe studené už od dvanáctého.",
+      "Na stole leží hlášení z farmy Zlatý Klas:\nžádné ztráty, žádné nemoci, žádné stížnosti.\nPapíry hlásí, že farmář Ludva je „na dovolené“.",
+      "Jenže Ludva za třicet let nebyl na dovolené ani jednou.\nNa pohřbu vlastní tchýně se zdržel jen na pivo.",
+      "Dokonalé papíry jsou na úřadě stejně podezřelé jako dokonalý alibi.\nA tak vyjíždí inspektor Venda.",
+      "Vezme si průkaz, tužku a špatný pocit.\nTo poslední má pokaždé při ruce."
+    ]
+  },
+  "pravda": {
+    "title": "PRAVDA",
+    "pages": [
+      "Hlasování bylo tajné. Ovce zamečely „Pro farmu!“ a bylo vymalováno.",
+      "Bonifác nasedl na traktor s šesti bednami HOTEL a vyrazil k silnici.\nVenda zamířil, vydechl a řekl si, že špatný pocit je nejlepší mířidlo.",
+      "Traktor zakašlal, zaškytal a zastavil v řepce.\nBonifác vystoupil s důstojností prasete, které se nikdy nevzdalo: „Tohle je jen dočasné zastavení.“",
+      "Ludva vylezl ze sklepa, přivřel oči a první, co řekl, bylo:\n„Dyť sem měl bejt jen tejden na dovolený.“",
+      "Výbor se přejmenoval na zahrádkářský kroužek.\nVyšetřování bylo uzavřeno, protože se nikdo nechtěl přiznat, že ho vedl.",
+      "Venda napsal do hlášení: „V pořádku.“\nPoprvé v životě to byla pravda."
+    ]
+  },
+  "dohoda": {
+    "title": "DOHODA",
+    "pages": [
+      "Bonifác zůstal, ale pod dohledem. Hlasuje se každý rok a tajně.\nČasem se tomu říká demokracie, na Moravě spíš „aby byl pokoj“.",
+      "Wellness resort vznikl. Jmenuje se Zlatý Klas a patří zvířatům.\nKaždé ráno tam ovce vítají hosty: „Dobrý den, hosté!“",
+      "Hosté jsou tak nadšení, že se vrací.\nNěkteří z nich nevědí, že už dávno nikdo nehlasoval.",
+      "Venda jede domů s pocitem, že všechno dopadlo skoro dobře.\nTo je u vlády nejvyšší možné hodnocení."
+    ]
+  },
+  "kariera": {
+    "title": "KARIÉRA",
+    "pages": [
+      "Venda podepsal protokol: vše v pořádku.\nRazítko dopadlo se zvukem, který pak slyšel ještě dlouho po nocích.",
+      "Farma byla prodána. Zvířata dostala příspěvek na dovolenou,\nkterou nikdy nevyčerpala.",
+      "Venda byl povýšen. Dostal větší stůl a menší svědomí.\nPrý to se dá nosit.",
+      "Ludva dál čeká ve sklepě.\nChodí k němu pravidelně technik, aby zkontroloval, že je v pořádku.\nHlášení je dokonalé."
+    ]
+  },
+  "credits": [
+    "[b]FARMA ZLATÝ KLAS[/b]",
+    "",
+    "Detektivní adventura s černým humorem",
+    "",
+    "[b]Námět, scénář, hlavní hrdina[/b]",
+    "Marek Chromý a jeho špatný pocit",
+    "",
+    "[b]Programování[/b]",
+    "Godot 4 / GDScript",
+    "",
+    "[b]Grafika[/b]",
+    "Procedurální ilustrace, Python, Pillow",
+    "",
+    "[b]Hlasy[/b]",
+    "Neurální syntéza řeči – a občas pan Antonín",
+    "",
+    "[b]Inspirace[/b]",
+    "Kniha Farma zvířat, česká klasická adventura Horké léto,",
+    "a jedna hospoda, kde se nikdy nepřipouští, kolikáté už to bylo",
+    "",
+    "[b]Speciální poděkování[/b]",
+    "Zdeňkovi za to, že řekl ne",
+    "Vráně za anonymní tipy",
+    "Ovcím za hesla",
+    "",
+    "Žádné zvíře nebylo při vývoji poškozeno.",
+    "Jeden inspektor ano.",
+    "",
+    "Open source, licence MIT",
+    "",
+    "[b]Děkujeme za hraní[/b]"
+  ],
+  "mlyn": {
+    "title": "MLÝN STOJÍ",
+    "pages": [
+      "Zvířata se na sněmu usnesla, že mlýn se přestane stavět.\nPoprvé za tři roky nikdo nic nevlekl, nezvedal ani nepřipomínal, že to je pro dobro všech.",
+      "Lopatky se točí podle větru, ne podle výboru.\nMouku mele, kdo chce, a chleba dostane, kdo ho upeče.",
+      "Hotel dostal prázdné bedny a pozvánku na brigádu.\nNa Moravě se tomu říká „spravedlnost“, vedle v okrese „pomsta“.",
+      "Venda do hlášení napsal jedno slovo: „Rovnost.“\nPotom škrtl. A napsal: „Skoro.“"
+    ]
+  },
+  "pravda_utek": {
+    "title": "PRAVDA (SKORO)",
+    "pages": [
+      "Hlasování bylo tajné. Ovce zamečely „Pro farmu!“ a bylo vymalováno.",
+      "Bonifác s Šeptalem ujeli traktorem za kopec.\nZa nimi se táhlo mračno prachu, formulářů a nehorázných výmluv.",
+      "Zastavila je až rakouská hranice. Chyběla jim razítka.\nTo je u prasat jediná slabina, kterou nikdo nenapsal do zákona.",
+      "Ludva se vrátil na farmu, hesla přemaloval dehtem a dokonce vymyslel osmé: „Kdo utíká, ten nechtěl hlasovat.“",
+      "Venda napsal do hlášení: „V pořádku. Až na dvě prasata.“\nA poprvé se mu zdálo, že dvě prasata jsou rozumná cena."
+    ]
+  }
+}

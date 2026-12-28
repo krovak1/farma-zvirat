@@ -90,7 +90,7 @@ jobs:
           ram-size: 4096M
           disk-size: 8G
           force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: bash google-play/zkouska.sh
   play:

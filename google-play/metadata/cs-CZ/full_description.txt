@@ -1,0 +1,12 @@
+Inspektor Venda dostane hlášení z farmy Zlatý Klas: dokonalé papíry, žádné stížnosti a farmář je prý na dovolené. Farmě vládne výbor zvířat. Co se tu doopravdy stalo?
+
+Česká detektivní adventura s černým humorem, volně inspirovaná knihou George Orwella.
+
+• Vyšetřování, rozhovory a hádanky
+• Předměty, které se kombinují a používají na místech
+• Český dabing a tři různé konce
+• Dotykové ovládání s tlačítkem Prohlédnout
+• Ukládání hry
+• Bez reklam, nákupů a internetu
+
+Aplikace je zdarma, bez reklam a nákupů. Zdrojový kód: github.com/krovak1/farma-zvirat

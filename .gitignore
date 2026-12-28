@@ -4,3 +4,6 @@ build/
 tools/dabing/model/
 art_raw/
 .venv-xtts/
+*.p12
+*.keystore
+*.heslo.txt

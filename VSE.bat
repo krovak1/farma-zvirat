@@ -3,7 +3,7 @@ rem Udela vsechno: dabing (Edge TTS) -> kontrola dat -> push na GitHub -> vydani
 setlocal
 cd /d "%~dp0"
 set VER=%1
-if "%VER%"=="" set VER=2.0.0
+if "%VER%"=="" set VER=2.0.1
 echo == 1/4 Dabing XTTS-v2 + Edge TTS ==
 python -m pip install --user -q edge-tts || exit /b 1
 pushd tools\dabing

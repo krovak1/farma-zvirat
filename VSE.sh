@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Udělá všechno: dabing (Edge TTS) -> kontrola dat -> push na GitHub -> vydání (Linux, Windows, Android).
-# Použití:  ./VSE.sh [verze]      (výchozí 2.0.0)
+# Použití:  ./VSE.sh [verze]      (výchozí 2.0.1)
 set -e
 cd "$(dirname "$0")"
-VER="${1:-2.0.0}"
+VER="${1:-2.0.1}"
 echo "== 1/4 Dabing: XTTS-v2 (pokud je nainstalován) + Edge TTS =="
 (cd tools/dabing && python3 generate_xtts.py) || true
 (cd tools/dabing && python3 generate_voices.py)

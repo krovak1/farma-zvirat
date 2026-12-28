@@ -62,8 +62,15 @@ jobs:
           unzip -q godot.zip && sudo mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
           mkdir -p ~/.local/share/godot/export_templates && unzip -q tpl.tpz -d /tmp/tpl
           mv /tmp/tpl/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+      - name: Podpisový klíč
+        env: { KLIC: "${{ secrets.PODPIS_P12 }}", HESLO: "${{ secrets.PODPIS_HESLO }}" }
+        run: |
+          [ -n "$KLIC" ] && [ -n "$HESLO" ] || { echo "::error::Na GitHubu chybí podpisový klíč. Nahraje ho vse.sh ze složky Vsechny apky."; exit 1; }
+          echo "$KLIC" | base64 -d > "$RUNNER_TEMP/klic.p12"; echo "::add-mask::$HESLO"
+          echo "PODPIS_SOUBOR=$RUNNER_TEMP/klic.p12" >> "$GITHUB_ENV"; echo "PODPIS_HESLO=$HESLO" >> "$GITHUB_ENV"
       - name: Nastavení Androidu pro Godot
         run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/debug.keystore" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -dname "CN=Android Debug" -validity 9999
           mkdir -p ~/.config/godot
           for f in editor_settings-4.tres editor_settings-${GODOT_VERSION}.tres; do
             cat > ~/.config/godot/$f <<EOF
@@ -72,7 +79,7 @@ jobs:
           [resource]
           export/android/android_sdk_path = "${ANDROID_HOME}"
           export/android/java_sdk_path = "${JAVA_HOME}"
-          export/android/debug_keystore = "${GITHUB_WORKSPACE}/packaging/android/farma-zvirat.keystore"
+          export/android/debug_keystore = "${RUNNER_TEMP}/debug.keystore"
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           export/android/force_system_user = false
@@ -80,11 +87,12 @@ jobs:
           done
       - name: Export APK
         run: |
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$PODPIS_SOUBOR" GODOT_ANDROID_KEYSTORE_RELEASE_USER=farma GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$PODPIS_HESLO"
           ls "$ANDROID_HOME" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/cmdline-tools" || true
           mkdir -p build
           godot --headless --path . --import || true
           sed -i "s/^version\/name=.*/version\/name=\"${VERSION}\"/" export_presets.cfg
-          godot --headless --verbose --path . --export-debug "Android" build/farma-zvirat.apk 2>&1 | tail -80
+          godot --headless --verbose --path . --export-release "Android" build/farma-zvirat.apk 2>&1 | tail -80
           test -f build/farma-zvirat.apk
           mv build/farma-zvirat.apk "build/farma-zvirat_${VERSION}_android.apk"
           ls -la build

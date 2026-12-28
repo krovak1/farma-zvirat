@@ -11,8 +11,8 @@ Hotové balíčky jsou na stránce [Releases](https://github.com/krovak1/farma-z
 - **Fedora / openSUSE:** `sudo dnf install ./farma-zvirat-<verze>-1.x86_64.rpm`
 
 ## Vydání nové verze
-`git tag v2.0.0 && git push origin v2.0.0` – GitHub Actions (`.github/workflows/release.yml`) hru exportuje a na Releases nahraje EXE, instalátor, DEB a RPM.
-Lokálně: `VERSION=2.0.0 GODOT=/cesta/k/godot ./packaging/build_all.sh` (Godot 4.3 + export šablony).
+`git tag v2.0.1 && git push origin v2.0.1` – GitHub Actions (`.github/workflows/release.yml`) hru exportuje a na Releases nahraje EXE, instalátor, DEB a RPM.
+Lokálně: `VERSION=2.0.1 GODOT=/cesta/k/godot ./packaging/build_all.sh` (Godot 4.3 + export šablony).
 
 Open-source detektivní point-and-click adventura v Godot 4.3+ (GDScript), volně inspirovaná
 knihou Farma zvířat. Příběh, postavy, grafika i texty jsou původní. Osnova: `docs/PRIBEH.md`. Grafika se generuje skripty v `tools/artgen/` (Python + Pillow + numpy: `python3 dvorek.py`, `python3 sprites.py`)
@@ -58,15 +58,15 @@ ho vypíná. `<id>` = prvních 10 znaků md5 z „postava|text“.
 ## Balíčky DEB a RPM
 1. Nainstaluj Godot 4.3+ (standardní verze) a export šablony (Editor > Manage Export Templates > Download), otevři projekt jednou v editoru (naimportuje obrázky a zvuky).
 2. Export hry do jednoho souboru: `GODOT=/cesta/k/godot ./packaging/export.sh` (nebo v editoru Projekt > Exportovat > Linux, cíl `build/farma-zvirat.x86_64`).
-3. `VERSION=2.0.0 ./packaging/build_deb.sh` (potřebuje `dpkg-deb`; na Fedoře `sudo dnf install dpkg`) -> `build/farma-zvirat_2.0.0_amd64.deb`
-4. `VERSION=2.0.0 ./packaging/build_rpm.sh` (potřebuje `sudo dnf install rpm-build`) -> `build/farma-zvirat-2.0.0-1.x86_64.rpm`
-Instalace: `sudo dnf install ./build/farma-zvirat-2.0.0-1.x86_64.rpm` nebo `sudo apt install ./build/farma-zvirat_2.0.0_amd64.deb`. Spuštění: `farma-zvirat` nebo ikona v menu.
+3. `VERSION=2.0.1 ./packaging/build_deb.sh` (potřebuje `dpkg-deb`; na Fedoře `sudo dnf install dpkg`) -> `build/farma-zvirat_2.0.1_amd64.deb`
+4. `VERSION=2.0.1 ./packaging/build_rpm.sh` (potřebuje `sudo dnf install rpm-build`) -> `build/farma-zvirat-2.0.1-1.x86_64.rpm`
+Instalace: `sudo dnf install ./build/farma-zvirat-2.0.1-1.x86_64.rpm` nebo `sudo apt install ./build/farma-zvirat_2.0.1_amd64.deb`. Spuštění: `farma-zvirat` nebo ikona v menu.
 
 ## Licence
 Kód MIT. Vlastní assety dle volby autora.
 
 ## Android – poznámky
-APK je podepsané veřejným klíčem `packaging/android/farma-zvirat.keystore` (heslo `android`), aby šly aktualizace přes sebe. Pro Google Play si vytvoř vlastní klíč a podepiš release build.
+APK se podepisuje vlastním klíčem z tajných proměnných GitHubu (`PODPIS_P12`, `PODPIS_HESLO`), v repozitáři klíč není. Verze 2.0.0 a starší měly jiný podpis, proto je potřeba je před instalací novější jednou odinstalovat.
 
 ## Verze 2.0
 - Úvodní menu (Nová hra / Pokračovat / Nastavení / Konec), intro a tři outra (Pravda, Dohoda, Kariéra) + titulky.

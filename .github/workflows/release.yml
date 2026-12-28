@@ -87,7 +87,7 @@ jobs:
           done
       - name: Export APK
         run: |
-          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$PODPIS_SOUBOR" GODOT_ANDROID_KEYSTORE_RELEASE_USER=farma GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$PODPIS_HESLO"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$PODPIS_SOUBOR" GODOT_ANDROID_KEYSTORE_RELEASE_USER="$(LC_ALL=C keytool -list -keystore "$PODPIS_SOUBOR" -storepass:env PODPIS_HESLO | awk -F, '/PrivateKeyEntry/ {print $1}')" GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$PODPIS_HESLO"
           ls "$ANDROID_HOME" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/cmdline-tools" || true
           mkdir -p build
           godot --headless --path . --import || true

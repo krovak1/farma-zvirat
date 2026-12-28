@@ -1,0 +1,125 @@
+name: Zkouška
+'on':
+  push:
+    branches:
+    - zkouska-klic
+env:
+  GODOT_VERSION: '4.3'
+  BALICEK: cz.marekchromy.farmazvirat
+permissions:
+  contents: read
+jobs:
+  sestav:
+    runs-on: ubuntu-22.04
+    steps:
+    - uses: actions/checkout@v5
+    - name: Verze
+      run: 'if [ "${GITHUB_REF_TYPE}" = tag ]; then V="${GITHUB_REF_NAME#v}"; else
+        V="9.9.9"; fi
+
+        echo "VERSION=$V" >> "$GITHUB_ENV"
+
+        '
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+    - uses: android-actions/setup-android@v3
+      with:
+        packages: platform-tools build-tools;34.0.0 platforms;android-34 cmdline-tools;latest
+    - name: Godot + export šablony
+      run: 'B=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+
+        curl -fsSL -o godot.zip $B/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+
+        curl -fsSL -o tpl.tpz $B/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+
+        unzip -q godot.zip && sudo mv Godot_v${GODOT_VERSION}-stable_linux.x86_64
+        /usr/local/bin/godot
+
+        mkdir -p ~/.local/share/godot/export_templates && unzip -q tpl.tpz -d /tmp/tpl
+
+        mv /tmp/tpl/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+        '
+    - name: klic
+      run: 'keytool -genkeypair -keystore "$RUNNER_TEMP/klic.p12" -storetype PKCS12
+        -storepass zkouska -alias farma -keyalg RSA -dname "CN=Marek Chromy" 2>/dev/null
+
+        echo "PODPIS_SOUBOR=$RUNNER_TEMP/klic.p12" >> "$GITHUB_ENV"; echo "PODPIS_HESLO=zkouska"
+        >> "$GITHUB_ENV"'
+    - name: Nastavení Androidu pro Godot
+      run: "keytool -genkeypair -keystore \"$RUNNER_TEMP/debug.keystore\" -storepass\
+        \ android -keypass android -alias androiddebugkey -keyalg RSA -dname \"CN=Android\
+        \ Debug\" -validity 9999\nmkdir -p ~/.config/godot\nfor f in editor_settings-4.tres\
+        \ editor_settings-${GODOT_VERSION}.tres; do\n  cat > ~/.config/godot/$f <<EOF\n\
+        [gd_resource type=\"EditorSettings\" format=3]\n\n[resource]\nexport/android/android_sdk_path\
+        \ = \"${ANDROID_HOME}\"\nexport/android/java_sdk_path = \"${JAVA_HOME}\"\n\
+        export/android/debug_keystore = \"${RUNNER_TEMP}/debug.keystore\"\nexport/android/debug_keystore_user\
+        \ = \"androiddebugkey\"\nexport/android/debug_keystore_pass = \"android\"\n\
+        export/android/force_system_user = false\nEOF\ndone\n"
+    - name: Export APK
+      run: 'export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$PODPIS_SOUBOR" GODOT_ANDROID_KEYSTORE_RELEASE_USER=farma
+        GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$PODPIS_HESLO"
+
+        ls "$ANDROID_HOME" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/cmdline-tools"
+        || true
+
+        mkdir -p build
+
+        godot --headless --path . --import || true
+
+        sed -i "s/^version\/name=.*/version\/name=\"${VERSION}\"/" export_presets.cfg
+
+        godot --headless --verbose --path . --export-release "Android" build/farma-zvirat.apk
+        2>&1 | tail -80
+
+        test -f build/farma-zvirat.apk
+
+        mv build/farma-zvirat.apk "build/farma-zvirat_${VERSION}_android.apk"
+
+        ls -la build
+
+        '
+    - run: mkdir -p vystup-play; cp $(ls *.apk out/*.apk build/*.apk 2>/dev/null |
+        head -1) vystup-play/universal.apk; B=$(ls -d $ANDROID_HOME/build-tools/*|sort
+        -V|tail -1); $B/apksigner verify --print-certs vystup-play/universal.apk;
+        $B/aapt2 dump badging vystup-play/universal.apk | head -4
+    - uses: actions/upload-artifact@v4
+      with:
+        name: zkouska
+        path: vystup-play/universal.apk
+  zkouska:
+    needs: sestav
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        sparse-checkout: google-play
+        sparse-checkout-cone-mode: false
+    - uses: actions/download-artifact@v4
+      with:
+        name: zkouska
+        path: vystup-play
+    - run: 'echo ''KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"''
+        | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+
+        sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm;
+        pip install -q pillow
+
+        '
+    - env:
+        CEKAT: '40'
+      uses: reactivecircus/android-emulator-runner@v2
+      with:
+        api-level: 36
+        arch: x86_64
+        disable-animations: true
+        disk-size: 8G
+        emulator-options: -no-window -gpu swiftshader -noaudio -no-boot-anim -camera-back
+          none
+        force-avd-creation: false
+        ram-size: 4096M
+        script: bash google-play/zkouska.sh
+        target: google_apis
+    timeout-minutes: 25
